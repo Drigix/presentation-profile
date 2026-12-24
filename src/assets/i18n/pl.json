@@ -1,81 +1,84 @@
 {
   "home": {
-    "welcome": "Cześć! Jestem",
-    "workTitle": "Software Engineer"
+    "role": "Full-stack developer",
+    "stack": "Java, Spring Boot, Angular",
+    "lead": "Tworzę aplikacje webowe od interfejsu po bazę danych, obecnie dla sektora ochrony zdrowia w Asseco Poland. We własnych projektach sięgam po Kubernetes, mikrousługi i lokalne modele AI.",
+    "write": "Napisz do mnie",
+    "years": {
+      "one": "Ponad {{n}} rok doświadczenia",
+      "few": "Ponad {{n}} lata doświadczenia",
+      "many": "Ponad {{n}} lat doświadczenia",
+      "other": "Ponad {{n}} roku doświadczenia"
+    },
+    "degree": "Magister informatyki z wyróżnieniem",
+    "english": "Angielski B2/C1"
   },
   "language": {
     "polish": "Polski",
-    "english": "Angielski"
+    "english": "Angielski",
+    "german": "Niemiecki"
   },
   "menu": {
-    "profile": "Profil",
-    "aboutMe": "O mnie",
-    "education": "Edukacja",
-    "professionalExperience": "Doświadczenie zawodowe",
-    "courses": "Szkolenia/Certyfikaty",
+    "experience": "Doświadczenie",
     "skills": "Umiejętności",
-    "projects": "Projekty"
+    "projects": "Projekty",
+    "publications": "Publikacje",
+    "education": "Edukacja",
+    "certificates": "Certyfikaty",
+    "about": "O mnie",
+    "contact": "Kontakt"
   },
   "profile": {
-    "mainSkills": "Główne technologie",
     "languages": "Języki",
-    "description1": "Jestem absolwentem studiów magisterskich na kierunku informatyka (z wyróżnieniem) na Politechnice Śląskiej, specjalizującym się w inżynierii danych i systemów. Pracuję jako iżynier oprogramowania (rola Full-Stack) w Asseco Poland, dostarczając funkcje internetowe i serwerowe przy użyciu TypeScript (Angular), Java (Spring / Spring Boot) oraz relacyjnych baz danych (PostgreSQL, Oracle).",
-    "description2": "Moje główne zainteresowania obejmują tworzenie niezawodnych, kontenerowych i obserwowalnych platform — zwłaszcza Kubernetes, architektur natywnych dla chmury, mikrousług i potoków przetwarzania danych. Lubię projektować przejrzyste granice usług, integrować bramki komunikacyjne i API oraz poprawiać wydajność i łatwość konserwacji poprzez automatyzację i dobre praktyki inżynieryjne.",
-    "description3": "Cenię pragmatyczne podejście do inżynierii: mierzenie przed optymalizacją, pisanie łatwego w utrzymaniu kodu oraz współpracę w zespołach Agile / Scrum. Obecnie poszerzam swoją wiedzę w zakresie operacji Kubernetes i zaawansowanych wzorców platform chmurowych. Zawsze jestem otwarty na ambitne wyzwania z pogranicza inżynierii oprogramowania, infrastruktury i systemów intensywnie przetwarzających dane.",
-    "description4": "Staram się poszerzać swoją wiedzę, biorąc udział w różnych szkoleniach i egzaminach certyfikacyjnych, aby jeszcze bardziej pogłębiać swój ciągły rozwój technologiczny."
+    "description1": "Jestem absolwentem studiów magisterskich z informatyki na Politechnice Śląskiej, ukończonych z wyróżnieniem, ze specjalizacją w inżynierii danych i systemów.",
+    "description2": "Najbardziej interesują mnie niezawodne, kontenerowe i obserwowalne platformy: Kubernetes, architektury chmurowe, mikrousługi i potoki przetwarzania danych. Lubię projektować przejrzyste granice usług oraz poprawiać wydajność i łatwość utrzymania przez automatyzację.",
+    "description3": "Cenię pragmatyczne podejście: najpierw mierzę, potem optymalizuję, piszę kod łatwy w utrzymaniu i dobrze czuję się w zespołach Agile / Scrum. Teraz pogłębiam wiedzę o Kubernetesie i zaawansowanych wzorcach platform chmurowych."
   },
   "education": {
-    "university": "Uczelnia i wydział",
     "field": "Kierunek",
-    "techStack": "Stack technologiczny",
     "specialization": "Specjalizacja",
-    "period": "Okres studiów",
     "rating": "Średnia ocen",
     "sileasianUniversityOfTechnology": "Politechnika Śląska",
-    "faculty": "wydział",
+    "faculty": "Wydział",
     "automaticElectronicsAndComputerScience": "Automatyki, Elektroniki i Informatyki",
     "databasesAndSystemsEngineering": "Bazy danych i inżynieria systemów",
-    "dataAndSystemsEngineering": "Inżynieria Danych i Systemów",
+    "dataAndSystemsEngineering": "Inżynieria danych i systemów",
     "computerScience": "Informatyka",
-    "engineer": "Inżynier",
-    "engineerDescription": "Kierunek studiów jest przeznaczony dla osób zainteresowanych elektroniką i informatyką, które wiążą z nimi swoją przyszłość. Osobiście zdobyłem wiele cennych informacji, które pozwoliły mi się rozwinąć i zachęciły do nauki nowych technologii w dziedzinie informatyki.",
-    "master": "Magister",
-    "masterDescription": "Program studiów poświęcony jest w szczególności przedmiotom, które zapewniają umiejętności w zakresie analizy i przetwarzania danych przy użyciu narzędzi opartych na różnych modelach danych, sztucznej inteligencji,\ngłębokim uczeniu się oraz zasobach chmury i platformach Big Data. W ramach tego kursu uczestnicy poznają również różne platformy przetwarzania w chmurze oraz nowe paradygmaty\ntworzenia skalowalnego, rozszerzalnego i dostępnego globalnie oprogramowania.",
+    "engineer": "Studia inżynierskie",
+    "master": "Studia magisterskie",
     "engineerProject": "Aplikacja monitorująca obszary",
-    "engineerProjectDescription": "Projekt jest aplikacją do monitorowania obszarów. Architektura aplikacji oparta jest na architekturze mikrousług z komunikacją między serwerami za pomocą kolejki komunikatów. Pierwszy serwer w głównej usłudze przejmuje kontrolę nad aplikacją kliencką. Drugi serwer zarządza wysyłaniem wiadomości e-mail. W systemie istnieje uwierzytelnianie i autoryzacja oparte na bezpieczeństwie danych. Wygląd aplikacji internetowej jest nowoczesny, oparty na interaktywnych mapach i komponentach wielokrotnego użytku. Zapewniono również responsywność elementów, dzięki czemu aplikacje mogą być używane na telefonach i tabletach. Projekt został zaprojektowany i wdrożony przeze mnie w ramach mojej pracy inżynierskiej.",
-    "masterProject": "Identyfikacja sekwencji DNA w procesie basecallingu na brzegowych klastrach kubernetes",
-    "masterProjectDescription": "Eksperymentalna platforma przetwarzania brzegowego, która wykorzystuje wiele modeli sieci neuronowych do identyfikacji zasad DNA/RNA w klastrze urządzeń NVIDIA Jetson Nano. Projekt bada wykonalność, wydajność, efektywność energetyczną i automatyzację wdrażania sygnału nanoporowego (FAST5) → wnioskowania o sekwencji nukleotydowej na obrzeżach sieci, zamiast polegać na scentralizowanych serwerach GPU."
+    "masterProject": "Identyfikacja sekwencji DNA (basecalling) na brzegowych klastrach Kubernetes",
+    "masterShort": "Magister",
+    "engineerShort": "Inżynier",
+    "honours": "Ukończone z wyróżnieniem",
+    "thesis": "Praca dyplomowa"
   },
   "professionalExperience": {
-    "techStack": "Stack technologiczny",
-    "company": "Firma zatrudniająca",
-    "period": "Okes zatrudnienia",
-    "field": "Dziedzina pracy",
-    "currentWorking": "Obecnie pracuję",
-    "fullstackDeveloper": "Fullstack web developer",
-    "enteField": "Logistka/Transport",
-    "enteDescription": "Pracowałem w ENTE Sp. z o.o. jako fullstack web developer, gdzie do moich zadań\nnależało utrzymanie istniejących aplikacji oraz tworzenie zupełnie nowych projektów dla\nklientów. Oprócz typowych aplikacji webowych, brałem również udział w tworzeniu\naplikacji mobilnych. Technologia, w której pracowałem:\nJavaScript/TypeScript(Angular 12+), CSS(PrimeNG, Bootstrap), Java(Spring, Spring\nBoot), ORM (JPA, Hibernate), relacyjne bazy danych (PostgreSQL, MySQL), nierelacyjne\nbazy danych (MongoDB), strumieniowanie danych (Apache Kafka), system kontroli wersji (GitHub,\nGitLab), CI/CD (Jenkins, Groovy), konteneryzacja i hosting (Docker, Kubernetes),\naplikacje mobilne (Ionic). Brałem udział w tworzeniu takich projektów jak:\nsystem GPS do monitorowania pojazdów (AWIA Vehicle), wewnętrzny system do utrzymania\nkolei w całej Polsce (Absynth AWIA), aplikacja mobilna do sterowania zastępczą\nkomunikacją autobusową dla Śląskich Kolei, wewnętrzny system raportowania, aplikacja OLIMP 2.0.",
-    "assecoField": "Sektor zdrowotny",
-    "assecoDescription": "Należę do niewielkiej grupy osób pracujących w SCRUM, zajmującej się tworzeniem i zarządzaniem aplikacjami internetowymi\ndla sektora opieki zdrowotnej. Stos technologiczny obejmuje: TypeScript (Angular 14+), Java\n11+ z Spring Boot, relacyjne bazy danych w ORACLE, system kontroli wersji (Gitlab),\nCI/CD (Jenkins, TeamCity)."
+    "currentWorking": "obecnie",
+    "fullstackDeveloper": "Full-stack web developer",
+    "assecoField": "Ochrona zdrowia",
+    "assecoDescription": "Tworzę i utrzymuję aplikacje internetowe dla sektora ochrony zdrowia.",
+    "assecoHighlight1": "Rozwijam frontend w Angularze 14+ i backend w Javie 11+ ze Spring Boot.",
+    "assecoHighlight2": "Pracuję z relacyjnymi bazami danych Oracle.",
+    "assecoHighlight3": "Działam w niewielkim zespole Scrum, z CI/CD na Jenkinsie i TeamCity.",
+    "enteField": "Logistyka i transport",
+    "enteDescription": "Utrzymywałem istniejące aplikacje i tworzyłem od zera nowe projekty dla klientów, webowe i mobilne.",
+    "enteHighlight1": "AWIA Vehicle: system GPS do monitorowania pojazdów.",
+    "enteHighlight2": "Absynth AWIA: wewnętrzny system do utrzymania kolei w całej Polsce.",
+    "enteHighlight3": "Aplikacja mobilna do sterowania zastępczą komunikacją autobusową dla Kolei Śląskich.",
+    "enteHighlight4": "Wewnętrzny system raportowania i aplikacja OLIMP 2.0."
   },
   "skill": {
     "backend": "Backend",
-    "frontend": "Frontend",
     "database": "Bazy danych",
-    "cicd": "CI/CD",
-    "buildManagement": "Zarządzanie budową",
-    "versionControl": "Kontrola wersji",
-    "containers": "Konteneryzacja",
-    "cloud": "Chmura",
-    "mobile": "Technologie mobilne",
-    "javascript": "Javascript",
-    "typescript": "Typescript",
+    "javascript": "JavaScript",
+    "typescript": "TypeScript",
     "angular": "Angular",
     "html": "HTML",
     "primeng": "PrimeNG",
     "nginx": "nginx",
     "java": "Java",
-    "spring": "Spring/Spring Boot",
+    "spring": "Spring Boot",
     "hibernate": "Hibernate / JPA",
     "nestjs": "NestJS",
     "python": "Python",
@@ -86,7 +89,7 @@
     "nosql": "NoSQL",
     "postgresql": "PostgreSQL",
     "mysql": "MySQL",
-    "oracle": "ORACLE",
+    "oracle": "Oracle DB",
     "mongodb": "MongoDB",
     "neo4j": "Neo4j",
     "azurecosmosdb": "Azure Cosmos DB",
@@ -99,38 +102,114 @@
     "kubernetes": "Kubernetes",
     "ionic": "Ionic",
     "capacitor": "Capacitor",
-    "cloudComputing": "Przetwarzanie chmurowe",
+    "cloudComputing": "Chmura obliczeniowa",
     "aws": "AWS",
     "oci": "Oracle Cloud Infrastructure",
-    "bigdata": "Big Data",
-    "etl": "Proces ETL (extract, transform and load)",
-    "architecture": "Architektura",
+    "etl": "ETL",
     "microservices": "Mikroserwisy",
-    "agile": "Agile",
-    "scrum": "SCRUM",
-    "jira": "JIRA"
+    "scrum": "Scrum",
+    "jira": "Jira",
+    "frontendMobile": "Frontend i mobile",
+    "containersCloud": "Kontenery i chmura",
+    "toolsCicd": "Narzędzia i CI/CD",
+    "architectureProcess": "Architektura i proces",
+    "intro": "Wybierz technologię, a zobaczysz, gdzie jej używałem.",
+    "usedIn": "Gdzie tego używałem",
+    "level": {
+      "strong": "Mocna strona",
+      "good": "Dobra znajomość",
+      "basic": "Podstawy, rozwijam"
+    },
+    "kind": {
+      "work": "Praca",
+      "project": "Projekt",
+      "study": "Studia",
+      "course": "Certyfikat",
+      "publication": "Publikacja"
+    }
   },
   "course": {
-    "company": "Organizator",
-    "date": "Data otrzymania",
-    "oracleAiFoundationsAssociate": "Kurs wyjaśnia podstawowe pojęcia z zakresu sztucznej inteligencji, przedstawia\nposzczególne przypadki teoretyczne oraz gotowe rozwiązania w praktyce na platformie chmurowej.",
-    "oracleApplicationIntegrationProfessional": "Certyfikat profesjonalny udowadniający szczególną wiedzę z zakresu budowania\nsystemów za pomocą infrastruktury chmurowej przy użyciu interfejsów oraz gotowych\nzooptymalizowanych pod określone przypadki gotowych funkcji",
-    "oracleDataPlatformFoundationsAssociate": "Zapoznaje użytkownika z pracą z danymi na platformie OCI. Pokazuje, jak\noptymalnie zarządzać przepływem danych, z jakich gotowych funkcji systemu korzystać, oraz przedstawia\nróżne typy baz danych ORACLE.",
-    "oracleCloudInfrastructure": "Kurs Oracle poświęcony dzieleniu się doświadczeniami z zakresu technologii i funkcji chmury obliczeniowej",
+    "oracleAiFoundationsAssociate": "Kurs wyjaśnia podstawowe pojęcia z zakresu sztucznej inteligencji, przedstawia poszczególne przypadki teoretyczne oraz gotowe rozwiązania w praktyce na platformie chmurowej.",
+    "oracleApplicationIntegrationProfessional": "Certyfikat na poziomie profesjonalnym: budowanie i integrowanie systemów w chmurze Oracle.",
+    "oracleDataPlatformFoundationsAssociate": "Zapoznaje użytkownika z pracą z danymi na platformie OCI. Pokazuje, jak optymalnie zarządzać przepływem danych, z jakich gotowych funkcji systemu korzystać, oraz przedstawia różne typy baz danych ORACLE.",
+    "oracleCloudInfrastructure": "Podstawy technologii i usług chmury obliczeniowej Oracle.",
     "awsCloudFoundations": "Kurs AWS wprowadzający użytkowników w system chmury i jego funkcje",
-    "datacampAwsCloudTechnologyAndService": "Kurs poświęcony technologiom i usługom chmury AWS. Rozwija wiedzę na temat globalnej\ninfrastruktury, strategii wdrażania i łączności, optymalizacji zasobów obliczeniowych,\n zarządzania bazami danych i usługami internetowymi oraz analizy danych i uczenia maszynowego\nw chmurze AWS.",
-    "datacampAssociateSql": "Certyfikat potwierdzający znajomość obliczania wskaźników i raportowania charakterystyki danych,\ninterpretacji schematów baz danych, oceny jakości danych, analizowania i czyszczenia danych,\nwydobywania i łączenia agregatów danych przy użyciu języka SQL."
+    "datacampAwsCloudTechnologyAndService": "Kurs poświęcony technologiom i usługom chmury AWS. Rozwija wiedzę na temat globalnej infrastruktury, strategii wdrażania i łączności, optymalizacji zasobów obliczeniowych, zarządzania bazami danych i usługami internetowymi oraz analizy danych i uczenia maszynowego w chmurze AWS.",
+    "datacampAssociateSql": "Certyfikat potwierdzający znajomość obliczania wskaźników i raportowania charakterystyki danych, interpretacji schematów baz danych, oceny jakości danych, analizowania i czyszczenia danych, wydobywania i łączenia agregatów danych przy użyciu języka SQL.",
+    "show": "Powiększ certyfikat: {{name}}",
+    "altairDataEngineeringMaster": "Poziom Master: m.in. pętle i rozgałęzienia, obsługa wyjątków, czyszczenie danych, Web API i skrypty.",
+    "altairDataEngineeringProfessional": "Dostęp do danych, transformacje, praca z wieloma zbiorami i tabele przestawne.",
+    "altairMachineLearningProfessional": "Klasyfikacja, regresja, ocena modeli, korelacje, klasteryzacja i reguły asocjacyjne.",
+    "udemyAwsSolutionsArchitect": "Ukończony 27-godzinny kurs przygotowujący do egzaminu AWS Certified Solutions Architect Associate."
   },
   "projects": {
-    "personalAgentAi": "Lokalny Agent AI",
-    "personalAgentAiDescription": "Prywatny agent ai, oparty na kontenerze ollama, z własną konfiguracją modelu i parametrów wejściowych.",
-    "jetsonBasecalling": "Identyfikacja sekwencji DNA w procesie basecallingu na brzegowych klastrach kubernetes",
-    "jetsonBasecallingDescription": "Eksperymentalna platforma przetwarzania brzegowego, która wdraża wiele modeli bazowych DNA/RNA opartych na sieciach neuronowych w klastrze urządzeń NVIDIA Jetson Nano. Projekt bada wykonalność, wydajność, energooszczędność i automatyzację wdrażania wnioskowania sekwencji nukleotydów nanoporowych (FAST5) na brzegu sieci, zamiast polegać na scentralizowanych serwerach GPU. K3s – lekka platforma Kubernetes – znacząco ułatwia zarządzanie infrastrukturą klastra i orkiestracji kontenerów.",
-    "k3sOnJetsonNano": "Konfiguracja klastra K3s z GPU na urządzeniach NVIDIA Jetson Nano",
-    "k3sOnJetsonNanoDescription": "Instrukcja w pełnij działającej konfiguracji klastra K3s na urządzeniach brzegowych NVIDIA Jetson Nano z wykorzystaniem GPU. Konfiguracja obejmuje urządzenie sterujące (master node) oraz urządzenia robocze (worker nodes)",
+    "intro": "Kod wszystkich projektów jest na moim GitHubie.",
+    "code": "Kod na GitHubie",
+    "signal": "Sygnał z nanoporu",
+    "bases": "Odczytane zasady DNA",
+    "jetsonBasecalling": "Odczyt DNA na klastrze Jetson Nano",
+    "jetsonBasecallingDescription": "Moja praca magisterska: eksperymentalna platforma, która uruchamia modele sieci neuronowych rozpoznające sekwencje DNA/RNA (basecalling) na klastrze K3s z urządzeń NVIDIA Jetson Nano. Bada, czy sygnał nanoporowy można przetwarzać wydajnie i energooszczędnie na brzegu sieci, bez centralnych serwerów GPU.",
+    "personalAgentAi": "Lokalny agent AI",
+    "personalAgentAiDescription": "Prywatny agent AI oparty na kontenerze Ollama, z własną konfiguracją modelu i parametrów wejściowych.",
+    "k3sOnJetsonNano": "Klaster K3s z GPU na Jetson Nano",
+    "k3sOnJetsonNanoDescription": "Instrukcja w pełni działającej konfiguracji klastra K3s z obsługą GPU: urządzenie sterujące i urządzenia robocze.",
     "areaMonitoringApp": "Aplikacja monitorująca obszary",
-    "areaMonitoringAppDescription": "This is an application for controlling data from monitoring areas using Ultra Wideband technology. It is a web application with an Angular framework-based interface. The server-side of the application has been developed using Java Spring Boot with a microservices architecture, and all data is managed in a PostgreSQL database. All the message to user are sending by asynchronous message queue by Apache Kafka. This is my Engineering work, and I have personally written all the code.",
+    "areaMonitoringAppDescription": "Moja praca inżynierska: aplikacja webowa do monitorowania obszarów w technologii Ultra Wideband. Mikrousługi w Spring Boot, interfejs w Angularze, dane w PostgreSQL, powiadomienia przez Apache Kafka.",
     "blockchainAnalysis": "Analiza danych blockchain",
-    "blockchainAnalysisDescription": "Aplikacja ekstraktuje dane blockchain z publicznego API, następnie przekształca tylko dane potrzebne do analizy po czym następuje zapis do bazy grafowej Neo4j. Aplikacja powstała w celu realizacji projektu detekcji anomali w sieci blockchain."
+    "blockchainAnalysisDescription": "Pobiera dane blockchain z publicznego API, przekształca je i zapisuje w grafowej bazie Neo4j. Powstała na potrzeby wykrywania anomalii w sieci."
+  },
+  "meta": {
+    "title": "Michał Ławinski, full-stack developer (Java, Angular)"
+  },
+  "a11y": {
+    "skip": "Przejdź do treści",
+    "nav": "Główna nawigacja",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "darkTheme": "Włącz ciemny motyw",
+    "lightTheme": "Włącz jasny motyw",
+    "language": "Język strony",
+    "photo": "Zdjęcie profilowe: Michał Ławinski",
+    "close": "Zamknij",
+    "newTab": "otwiera się w nowej karcie"
+  },
+  "timeline": {
+    "label": "Oś czasu: praca, studia i certyfikaty",
+    "work": "Praca",
+    "study": "Studia",
+    "certificates": "Certyfikaty",
+    "now": "dziś",
+    "certificatesIn": "Certyfikaty, {{date}}: {{count}}"
+  },
+  "duration": {
+    "y": {
+      "one": "{{n}} rok",
+      "few": "{{n}} lata",
+      "many": "{{n}} lat",
+      "other": "{{n}} roku"
+    },
+    "m": {
+      "one": "{{n}} miesiąc",
+      "few": "{{n}} miesiące",
+      "many": "{{n}} miesięcy",
+      "other": "{{n}} miesiąca"
+    }
+  },
+  "contact": {
+    "title": "Porozmawiajmy",
+    "text": "Najszybciej złapiesz mnie mailowo lub przez LinkedIn.",
+    "copy": "Skopiuj adres",
+    "copied": "Skopiowano",
+    "top": "Wróć na górę"
+  },
+  "publications": {
+    "pages": "s.",
+    "read": "Przeczytaj w ACM",
+    "post": "Post na LinkedIn",
+    "findings": "Najważniejsze wyniki",
+    "nanoporeDescription": "Artykuł w materiałach warsztatów MobiDx, towarzyszących konferencji ACM MobiCom 2026 w Austin. Sprawdziliśmy, jak rozproszony basecalling na klastrze NVIDIA Jetson Nano z K3s godzi wydajność ze zużyciem energii, i porównaliśmy trzy modele.",
+    "nanoporeSacall": "Najlepsza równowaga między przepustowością, skalowalnością i zużyciem energii.",
+    "nanoporeRodan": "Najwyższa przepustowość przy mniejszych obciążeniach.",
+    "nanoporeChiron": "4,97 razy szybciej na czterech węzłach roboczych, ale przy większym zużyciu energii i GPU."
   }
 }

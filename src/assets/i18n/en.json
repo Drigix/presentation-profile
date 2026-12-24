@@ -1,81 +1,82 @@
 {
   "home": {
-    "welcome": "Hi! I am",
-    "workTitle": "Software Engineer"
+    "role": "Full-stack developer",
+    "stack": "Java, Spring Boot, Angular",
+    "lead": "I build web applications from the interface down to the database, currently for the healthcare sector at Asseco Poland. In my own projects I work with Kubernetes, microservices and local AI models.",
+    "write": "Email me",
+    "years": {
+      "one": "Over {{n}} year of experience",
+      "other": "Over {{n}} years of experience"
+    },
+    "degree": "MSc in computer science with honours",
+    "english": "English B2/C1"
   },
   "language": {
     "polish": "Polish",
-    "english": "English"
+    "english": "English",
+    "german": "German"
   },
   "menu": {
-    "profile": "Profile",
-    "aboutMe": "About me",
-    "education": "Education",
-    "professionalExperience": "Professional experience",
-    "courses": "Training/Certificates",
+    "experience": "Experience",
     "skills": "Skills",
-    "projects": "Projects"
+    "projects": "Projects",
+    "publications": "Publications",
+    "education": "Education",
+    "certificates": "Certificates",
+    "about": "About",
+    "contact": "Contact"
   },
   "profile": {
-    "mainSkills": "Main technologies",
     "languages": "Languages",
-    "description1": "I am a graduate of a master's degree in computer science (with honors) at the Silesian University of Technology, specializing in data and systems engineering. I work as a software engineer (Full-Stack role) at Asseco Poland, delivering web and server features using TypeScript (Angular), Java (Spring / Spring Boot), and relational databases (PostgreSQL, Oracle).",
-    "description2": "My main interests include building reliable, containerized, and observable platforms—especially Kubernetes, cloud-native architectures, microservices, and data processing pipelines. I enjoy designing clear service boundaries, integrating communication gateways and APIs, and improving performance and maintainability through automation and good engineering practices.",
-    "description3": "I value a pragmatic approach to engineering: measuring before optimization, writing maintainable code, and collaborating in Agile / Scrum teams. Currently, I am expanding my knowledge in Kubernetes operations and advanced cloud platform patterns. I am always open to ambitious challenges at the intersection of software engineering, infrastructure, and data-intensive systems.",
-    "description4": "I strive to broaden my knowledge by participating in various trainings and certification exams to further deepen my continuous technological development."
+    "description1": "I hold a master's degree in computer science, completed with honours at the Silesian University of Technology, with a specialisation in data and systems engineering.",
+    "description2": "I am most interested in reliable, containerised and observable platforms: Kubernetes, cloud-native architectures, microservices and data pipelines. I enjoy designing clear service boundaries and improving performance and maintainability through automation.",
+    "description3": "I value a pragmatic approach: I measure before I optimise, write maintainable code and work well in Agile / Scrum teams. Right now I am deepening my knowledge of Kubernetes operations and advanced cloud platform patterns."
   },
   "education": {
-    "university": "University and faculty",
     "field": "Field of study",
-    "techStack": "Tech stack",
     "specialization": "Specialization",
-    "period": "Study period",
     "rating": "Grade average",
     "sileasianUniversityOfTechnology": "Silesian University of Technology",
-    "faculty": "faculty",
+    "faculty": "Faculty of",
     "automaticElectronicsAndComputerScience": "Automation, Electronics and Computer Science",
     "databasesAndSystemsEngineering": "Databases and systems engineering",
     "dataAndSystemsEngineering": "Data and systems engineering",
     "computerScience": "Computer science",
-    "engineer": "Engineer",
-    "engineerDescription": "The field of study is intended for people interested in electronics and computer science who tie their future to them. Personally, I gained a lot of valuable information that allowed me to grow and encouraged me to learn new technologies in the field of computer science.",
-    "master": "Master",
-    "masterDescription": "The program is dedicated in particular to subjects that provide skills in data analysis and processing using tools based on various data models, artificial intelligence,\ndeep learning, and cloud resources and Big Data platforms. As part of this course, participants also learn about various cloud processing platforms and new paradigms\nfor creating scalable, extensible, and globally available software.",
+    "engineer": "Engineering degree (BSc level)",
+    "master": "Master's degree",
     "engineerProject": "Area monitoring application",
-    "engineerProjectDescription": "The project is an application for monitoring areas. The application architecture is based on a microservices architecture with inter-server communication via a message queue. The first server in the main service takes control of the client application. The second server manages sending emails. The system includes authentication and authorization based on data security. The web application's appearance is modern, based on interactive maps and reusable components. Responsiveness of elements is also ensured, so applications can be used on phones and tablets. The project was designed and implemented by me as part of my engineering thesis.",
-    "masterProject": "DNA sequence identification in the basecalling process on edge Kubernetes clusters",
-    "masterProjectDescription": "An experimental edge processing platform that uses multiple neural network models to identify DNA/RNA bases in a cluster of NVIDIA Jetson Nano devices. The project examines the feasibility, performance, energy efficiency, and automation of deploying nanopore signal (FAST5) → nucleotide sequence inference at the edge of the network instead of relying on centralized GPU servers."
+    "masterProject": "DNA sequence identification (basecalling) on edge Kubernetes clusters",
+    "masterShort": "Master's",
+    "engineerShort": "Engineering",
+    "honours": "Completed with honours",
+    "thesis": "Thesis"
   },
   "professionalExperience": {
-    "techStack": "Tech stack",
-    "company": "Employer",
-    "period": "Employment period",
-    "field": "Field of work",
-    "currentWorking": "Currently working",
-    "fullstackDeveloper": "Fullstack web developer",
-    "enteField": "Logistics/Transport",
-    "enteDescription": "I worked at ENTE Sp. z o.o. as a fullstack web developer, where my tasks\nincluded maintaining existing applications and creating completely new projects for\nclients. In addition to typical web applications, I also participated in creating\nmobile applications. The technology I worked with:\nJavaScript/TypeScript (Angular 12+), CSS (PrimeNG, Bootstrap), Java (Spring, Spring\nBoot), ORM (JPA, Hibernate), relational databases (PostgreSQL, MySQL), non-relational\ndatabases (MongoDB), data streaming (Apache Kafka), version control systems (GitHub,\nGitLab), CI/CD (Jenkins, Groovy), containerization and hosting (Docker, Kubernetes),\nmobile applications (Ionic). I participated in creating projects such as:\nGPS system for vehicle monitoring (AWIA Vehicle), internal system for railway maintenance\nacross Poland (Absynth AWIA), mobile application for controlling substitute bus\ntransport for Silesian Railways, internal reporting system, OLIMP 2.0 application.",
-    "assecoField": "Healthcare sector",
-    "assecoDescription": "I belong to a small SCRUM team responsible for creating and managing web applications\nfor the healthcare sector. The tech stack includes: TypeScript (Angular 14+), Java\n11+ with Spring Boot, relational databases in ORACLE, version control system (Gitlab),\nCI/CD (Jenkins, TeamCity)."
+    "currentWorking": "present",
+    "fullstackDeveloper": "Full-stack web developer",
+    "assecoField": "Healthcare",
+    "assecoDescription": "I build and maintain web applications for the healthcare sector.",
+    "assecoHighlight1": "I develop the frontend in Angular 14+ and the backend in Java 11+ with Spring Boot.",
+    "assecoHighlight2": "I work with Oracle relational databases.",
+    "assecoHighlight3": "I am part of a small Scrum team, with CI/CD on Jenkins and TeamCity.",
+    "enteField": "Logistics and transport",
+    "enteDescription": "I maintained existing applications and built new web and mobile projects for clients from scratch.",
+    "enteHighlight1": "AWIA Vehicle: a GPS system for vehicle monitoring.",
+    "enteHighlight2": "Absynth AWIA: an internal system for railway maintenance across Poland.",
+    "enteHighlight3": "A mobile app for managing replacement bus services for Silesian Railways (Koleje Śląskie).",
+    "enteHighlight4": "An internal reporting system and the OLIMP 2.0 application."
   },
   "skill": {
     "backend": "Backend",
-    "frontend": "Frontend",
     "database": "Databases",
-    "cicd": "CI/CD",
-    "buildManagement": "Build management",
-    "versionControl": "Version control",
-    "containers": "Containerization",
-    "cloud": "Cloud",
-    "mobile": "Mobile technologies",
     "javascript": "JavaScript",
     "typescript": "TypeScript",
     "angular": "Angular",
     "html": "HTML",
     "primeng": "PrimeNG",
-    "nginx": "Nginx",
+    "nginx": "nginx",
     "java": "Java",
-    "spring": "Spring/Spring Boot",
+    "spring": "Spring Boot",
     "hibernate": "Hibernate / JPA",
     "nestjs": "NestJS",
     "python": "Python",
@@ -86,7 +87,7 @@
     "nosql": "NoSQL",
     "postgresql": "PostgreSQL",
     "mysql": "MySQL",
-    "oracle": "ORACLE",
+    "oracle": "Oracle DB",
     "mongodb": "MongoDB",
     "neo4j": "Neo4j",
     "azurecosmosdb": "Azure Cosmos DB",
@@ -102,35 +103,107 @@
     "cloudComputing": "Cloud computing",
     "aws": "AWS",
     "oci": "Oracle Cloud Infrastructure",
-    "bigdata": "Big Data",
-    "etl": "ETL process (extract, transform and load)",
-    "architecture": "Architecture",
+    "etl": "ETL",
     "microservices": "Microservices",
-    "agile": "Agile",
-    "scrum": "SCRUM",
-    "jira": "JIRA"
+    "scrum": "Scrum",
+    "jira": "Jira",
+    "frontendMobile": "Frontend and mobile",
+    "containersCloud": "Containers and cloud",
+    "toolsCicd": "Tooling and CI/CD",
+    "architectureProcess": "Architecture and process",
+    "intro": "Pick a technology to see where I have used it.",
+    "usedIn": "Where I have used it",
+    "level": {
+      "strong": "Strongest",
+      "good": "Confident",
+      "basic": "Growing"
+    },
+    "kind": {
+      "work": "Work",
+      "project": "Project",
+      "study": "Studies",
+      "course": "Certificate",
+      "publication": "Publication"
+    }
   },
   "course": {
-    "company": "Organizer",
-    "date": "Date awarded",
-    "oracleAiFoundationsAssociate": "The course explains basic concepts of artificial intelligence, presents\nspecific theoretical cases and ready-made solutions in practice on a cloud platform.",
-    "oracleApplicationIntegrationProfessional": "A professional certificate proving in-depth knowledge of building\nsystems using cloud infrastructure with interfaces and ready-made\noptimized functions tailored to specific use cases.",
-    "oracleDataPlatformFoundationsAssociate": "Introduces the user to working with data on the OCI platform. It shows how\nto optimally manage data flow, which ready-made system functions to use, and presents\nvarious types of ORACLE databases.",
-    "oracleCloudInfrastructure": "An Oracle course focused on sharing experience in cloud computing technology and functions",
+    "oracleAiFoundationsAssociate": "The course explains basic concepts of artificial intelligence, presents specific theoretical cases and ready-made solutions in practice on a cloud platform.",
+    "oracleApplicationIntegrationProfessional": "Professional-level certificate: building and integrating systems on Oracle Cloud.",
+    "oracleDataPlatformFoundationsAssociate": "Introduces the user to working with data on the OCI platform. It shows how to optimally manage data flow, which ready-made system functions to use, and presents various types of ORACLE databases.",
+    "oracleCloudInfrastructure": "Foundations of Oracle cloud computing technology and services.",
     "awsCloudFoundations": "An AWS course introducing users to the cloud system and its functions",
-    "datacampAwsCloudTechnologyAndService": "A course devoted to AWS cloud technologies and services. It develops knowledge about global\ninfrastructure, deployment strategies and connectivity, optimization of computing resources,\ndatabase and web service management, and data analysis and machine learning\nin the AWS cloud.",
-    "datacampAssociateSql": "A certificate confirming knowledge of calculating metrics and reporting data characteristics,\ninterpreting database schemas, assessing data quality, analyzing and cleaning data,\nextracting and joining data aggregates using SQL."
+    "datacampAwsCloudTechnologyAndService": "A course devoted to AWS cloud technologies and services. It develops knowledge about global infrastructure, deployment strategies and connectivity, optimization of computing resources, database and web service management, and data analysis and machine learning in the AWS cloud.",
+    "datacampAssociateSql": "A certificate confirming knowledge of calculating metrics and reporting data characteristics, interpreting database schemas, assessing data quality, analyzing and cleaning data, extracting and joining data aggregates using SQL.",
+    "show": "Enlarge certificate: {{name}}",
+    "altairDataEngineeringMaster": "Master level: loops and branches, exception handling, data cleansing, web APIs and scripting, among others.",
+    "altairDataEngineeringProfessional": "Data access, transformations, working with multiple data sets and pivot tables.",
+    "altairMachineLearningProfessional": "Classification, regression, scoring, correlations, clustering and association rules.",
+    "udemyAwsSolutionsArchitect": "Completed 27-hour course preparing for the AWS Certified Solutions Architect Associate exam."
   },
   "projects": {
-    "personalAgentAi": "Local AI Agent",
-    "personalAgentAiDescription": "A private AI agent based on an Ollama container with its own model configuration and input parameters.",
-    "jetsonBasecalling": "DNA sequence identification in the basecalling process on edge Kubernetes clusters",
-    "jetsonBasecallingDescription": "An experimental edge processing platform that deploys multiple DNA/RNA basecalling models based on neural networks in a cluster of NVIDIA Jetson Nano devices. The project examines feasibility, performance, energy efficiency, and automation of deploying nanopore nucleotide sequence inference (FAST5) at the network edge instead of relying on centralized GPU servers. K3s—a lightweight Kubernetes platform—significantly облегчает cluster infrastructure management and container orchestration.",
-    "k3sOnJetsonNano": "K3s cluster configuration with GPU on NVIDIA Jetson Nano devices",
-    "k3sOnJetsonNanoDescription": "A guide to a fully working K3s cluster configuration on NVIDIA Jetson Nano edge devices using GPU. The configuration includes a control device (master node) and worker nodes.",
+    "intro": "The code for all of these is on my GitHub.",
+    "code": "Code on GitHub",
+    "signal": "Nanopore signal",
+    "bases": "Decoded DNA bases",
+    "jetsonBasecalling": "Reading DNA on a Jetson Nano cluster",
+    "jetsonBasecallingDescription": "My master's thesis: an experimental platform that runs neural network models for DNA/RNA basecalling on a K3s cluster of NVIDIA Jetson Nano devices. It examines whether nanopore signals can be processed quickly and energy-efficiently at the network edge, without central GPU servers.",
+    "personalAgentAi": "Local AI agent",
+    "personalAgentAiDescription": "A private AI agent based on an Ollama container, with its own model configuration and input parameters.",
+    "k3sOnJetsonNano": "K3s cluster with GPU on Jetson Nano",
+    "k3sOnJetsonNanoDescription": "A guide to a fully working K3s cluster configuration with GPU support: a control device and worker nodes.",
     "areaMonitoringApp": "Area monitoring application",
-    "areaMonitoringAppDescription": "This is an application for controlling data from monitoring areas using Ultra Wideband technology. It is a web application with an Angular framework-based interface. The server-side of the application has been developed using Java Spring Boot with a microservices architecture, and all data is managed in a PostgreSQL database. All the message to user are sending by asynchronous message queue by Apache Kafka. This is my Engineering work, and I have personally written all the code.",
+    "areaMonitoringAppDescription": "My engineering thesis: a web application for monitoring areas using Ultra Wideband technology. Spring Boot microservices, an Angular interface, data in PostgreSQL and notifications through Apache Kafka.",
     "blockchainAnalysis": "Blockchain data analysis",
-    "blockchainAnalysisDescription": "The application extracts blockchain data from a public API, then transforms only the data needed for analysis and stores it in a Neo4j graph database. The application was created to carry out a project for anomaly detection in the blockchain network."
+    "blockchainAnalysisDescription": "Extracts blockchain data from a public API, transforms it and stores it in a Neo4j graph database. Built for anomaly detection in the network."
+  },
+  "meta": {
+    "title": "Michał Ławinski, full-stack developer (Java, Angular)"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "darkTheme": "Switch to dark theme",
+    "lightTheme": "Switch to light theme",
+    "language": "Page language",
+    "photo": "Portrait of Michał Ławinski",
+    "close": "Close",
+    "newTab": "opens in a new tab"
+  },
+  "timeline": {
+    "label": "Timeline: work, studies and certificates",
+    "work": "Work",
+    "study": "Studies",
+    "certificates": "Certificates",
+    "now": "now",
+    "certificatesIn": "Certificates, {{date}}: {{count}}"
+  },
+  "duration": {
+    "y": {
+      "one": "{{n}} year",
+      "other": "{{n}} years"
+    },
+    "m": {
+      "one": "{{n}} month",
+      "other": "{{n}} months"
+    }
+  },
+  "contact": {
+    "title": "Let's talk",
+    "text": "The quickest way to reach me is by email or LinkedIn.",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "top": "Back to top"
+  },
+  "publications": {
+    "pages": "pp.",
+    "read": "Read at ACM",
+    "post": "LinkedIn post",
+    "findings": "Key findings",
+    "nanoporeDescription": "A paper in the proceedings of the MobiDx workshop, co-located with ACM MobiCom 2026 in Austin. We evaluated the performance and energy trade-offs of distributed basecalling on an NVIDIA Jetson Nano cluster running K3s, comparing three models.",
+    "nanoporeSacall": "The best overall balance between throughput, scalability and energy efficiency.",
+    "nanoporeRodan": "The highest throughput for smaller workloads.",
+    "nanoporeChiron": "A 4.97× speedup across four worker nodes, but with higher energy consumption and GPU utilization."
   }
 }
