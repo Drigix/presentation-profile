@@ -1,0 +1,36 @@
+<nav class="timeline" [attr.aria-label]="'timeline.label' | translate">
+  <span class="lane-name work">{{ 'timeline.work' | translate }}</span>
+  <div class="lane">
+    @for (bar of work(); track bar.anchor) {
+      <a class="bar work" [class.open]="!bar.end" [scrollTo]="bar.anchor" [style.left.%]="bar.left" [style.width.%]="bar.width" [style.--from]="bar.left">
+        <span>{{ bar.label }}</span>
+        <span class="visually-hidden">{{ bar.start | monthYear: lang() }} – {{ bar.end ? (bar.end | monthYear: lang()) : ('professionalExperience.currentWorking' | translate) }}</span>
+      </a>
+    }
+  </div>
+
+  <span class="lane-name study">{{ 'timeline.study' | translate }}</span>
+  <div class="lane">
+    @for (bar of study(); track bar.anchor) {
+      <a class="bar study" [scrollTo]="bar.anchor" [style.left.%]="bar.left" [style.width.%]="bar.width" [style.--from]="bar.left">
+        <span>{{ bar.label | translate }}</span>
+        <span class="visually-hidden">{{ bar.start | monthYear: lang() }} – {{ bar.end! | monthYear: lang() }}</span>
+      </a>
+    }
+  </div>
+
+  <span class="lane-name cert">{{ 'timeline.certificates' | translate }}</span>
+  <div class="lane">
+    @for (group of certificates(); track group.date) {
+      <a class="dot" scrollTo="certificates" [style.left.%]="group.left" [style.--from]="group.left"
+         [attr.aria-label]="'timeline.certificatesIn' | translate: {date: group.date | monthYear: lang(), count: group.count}">{{ group.count }}</a>
+    }
+  </div>
+
+  <div class="years" aria-hidden="true">
+    @for (tick of years(); track tick.year) {
+      <span [style.left.%]="tick.left">{{ tick.year }}</span>
+    }
+    <span class="now">{{ 'timeline.now' | translate }}</span>
+  </div>
+</nav>
