@@ -1,0 +1,29 @@
+<footer>
+  <div class="wrap">
+    <h2>{{ 'contact.title' | translate }}</h2>
+    <p class="text">{{ 'contact.text' | translate }}</p>
+
+    <div class="email">
+      <a [href]="'mailto:' + profile().email">{{ profile().email }}</a>
+      <button type="button" (click)="copyEmail()">
+        <i class="pi" [class]="copied() ? 'pi-check' : 'pi-copy'" aria-hidden="true"></i>
+        <span aria-live="polite">{{ (copied() ? 'contact.copied' : 'contact.copy') | translate }}</span>
+      </button>
+    </div>
+
+    <ul>
+      <li><a [href]="'tel:+48' + profile().phone"><i class="pi pi-phone" aria-hidden="true"></i>+48 {{ phone() }}</a></li>
+      @for (link of profile().profileLinks; track link.type) {
+        <li>
+          <a [href]="link.url" target="_blank" rel="noopener"><i class="pi {{ link.icon }}" aria-hidden="true"></i>{{ link.type === 'github' ? 'GitHub' : 'LinkedIn' }}<span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span></a>
+        </li>
+      }
+      <li><i class="pi pi-map-marker" aria-hidden="true"></i>{{ profile().livingPlace }}</li>
+    </ul>
+
+    <p class="end">
+      <span>© {{ year }} {{ profile().firstName }} {{ profile().lastName }}</span>
+      <a scrollTo="main"><i class="pi pi-arrow-up" aria-hidden="true"></i>{{ 'contact.top' | translate }}</a>
+    </p>
+  </div>
+</footer>
