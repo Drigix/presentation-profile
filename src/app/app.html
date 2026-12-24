@@ -1,25 +1,7 @@
-<div class="flex w-100">
-  <div class="menu-width">
-    <menu-view
-      #menuComponent
-    ></menu-view>
-  </div>
-  <div class="">
-    <div>
-      <navbar
-        #navbarComponent
-        [profile]="profile()"
-        [selectedMenuItem]="menuComponent.selectedMenuItem()!"
-        [styleClass]="!!menuComponent && menuComponent.selectedMenuItem() && menuComponent.selectedMenuItem()!.key === 'profile' ? 'middle-navbar' : 'top-navbar' "
-      ></navbar>
-    </div>
-
-    <div class="main">
-      <main-view
-        #mainViewComponent
-        [profile]="profile()"
-        [selectedMenuItem]="menuComponent.selectedMenuItem()!"
-      ></main-view>
-    </div>
-  </div>
-</div>
+<a class="skip" scrollTo="main">{{ 'a11y.skip' | translate }}</a>
+<menu-view [profile]="profile"></menu-view>
+<main id="main" tabindex="-1">
+  <navbar [profile]="profile"></navbar>
+  <main-view [profile]="profile"></main-view>
+</main>
+<contact-section id="contact" tabindex="-1" [profile]="profile"></contact-section>

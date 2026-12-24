@@ -1,40 +1,18 @@
-import {
-  ApplicationConfig,
-  LOCALE_ID,
-  provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection
-} from '@angular/core';
-import { provideRouter } from '@angular/router';
-import Aura from '@primeuix/themes/aura';
-import { routes } from './app.routes';
-import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
-import {provideTranslateService} from '@ngx-translate/core';
-import {provideHttpClient} from '@angular/common/http';
-import {providePrimeNG} from 'primeng/config';
-import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
-import {provideAnimations} from '@angular/platform-browser/animations';
+import {registerLocaleData} from '@angular/common';
+import localePl from '@angular/common/locales/pl';
+import {ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection} from '@angular/core';
+import {provideTranslateLoader, provideTranslateService} from '@ngx-translate/core';
+import {BundledTranslateLoader} from './shared/services/bundled-translate-loader';
+
+registerLocaleData(localePl);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes),
-    providePrimeNG({
-      theme: {
-        preset: Aura
-      }
-    }),
-    provideAnimations(),
-    provideAnimationsAsync(),
-    provideHttpClient(),
+    provideZoneChangeDetection({eventCoalescing: true}),
     provideTranslateService({
-      lang: 'en',
-      fallbackLang: 'en',
-      loader: provideTranslateHttpLoader({
-        prefix: 'assets/i18n/',
-        suffix: '.json'
-      })
-    }),
-    { provide: LOCALE_ID, useValue: 'en' }
+      fallbackLang: 'pl',
+      loader: provideTranslateLoader(BundledTranslateLoader)
+    })
   ]
 };

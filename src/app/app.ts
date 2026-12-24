@@ -1,27 +1,24 @@
-import {Component, OnInit, signal, ViewChild, WritableSignal} from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import {Profile} from './models/profile.model';
-import {ProfileHelper} from './shared/helpers/profile.helper';
+import {Component, inject} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
+import {ContactComponent} from './layouts/contact/contact.component';
+import {MenuComponent} from './layouts/menu/menu-component';
 import {NavbarComponent} from './layouts/navbar/navbar.component';
 import {MainComponent} from './pages/main.component';
-import {MenuComponent} from './layouts/menu/menu-component';
+import {ScrollToDirective} from './shared/directives/scroll-to.directive';
+import {ProfileHelper} from './shared/helpers/profile.helper';
+import {PreferencesService} from './shared/services/preferences.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, MainComponent, MenuComponent],
+  imports: [TranslatePipe, ScrollToDirective, MenuComponent, NavbarComponent, MainComponent, ContactComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App implements OnInit {
-  protected readonly title = signal('presentation-profile');
+export class App {
 
-  @ViewChild('menuComponent') menuComponent!: MenuComponent;
-  @ViewChild('navbarComponent') navbarComponent!: NavbarComponent;
-  @ViewChild('mainViewComponent') mainViewComponent!: MainComponent;
+  readonly profile = ProfileHelper.buildProfile();
 
-  profile: WritableSignal<Profile> = signal<Profile>(new Profile());
-
-  ngOnInit(): void {
-    this.profile.set(ProfileHelper.buildProfile());
+  constructor() {
+    inject(PreferencesService).init();
   }
 }
