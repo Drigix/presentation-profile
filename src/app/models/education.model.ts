@@ -1,6 +1,7 @@
 import {Skill} from './skill.model';
 
 export class Education {
+  id?: string;
   place?: string;
   placeImg?: string;
   placeUrl?: string;
@@ -10,10 +11,10 @@ export class Education {
   startDate?: Date;
   endDate?: Date;
   title?: string;
+  shortTitle?: string;
+  honours?: boolean;
   titleProject?: string;
   titleProjectUrl?: string;
-  titleProjectDescription?: string;
-  description?: string;
   avgGrades?: number;
   skills?: Skill[];
 }

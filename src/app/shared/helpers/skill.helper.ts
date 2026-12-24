@@ -1,6 +1,7 @@
-import {GroupSkill, Skill} from '../../models/skill.model';
-import {CONST_SKILLS} from '../../models/skill.const';
-import {TechCategory} from '../../enums/tech-category.enum';
+import { Profile } from '../../models/profile.model';
+import { GroupSkill, Skill, SkillLevel, SkillUsage } from '../../models/skill.model';
+import { CONST_SKILLS } from '../../models/skill.const';
+import { TechCategory } from '../../enums/tech-category.enum';
 
 export class SkillHelper {
 
@@ -8,16 +9,16 @@ export class SkillHelper {
     return CONST_SKILLS;
   }
 
-  public static getMainSkills(): Skill[] {
-    const skillCodes = [
-      'JAVASCRIPT', 'TYPESCRIPT', 'ANGULAR',
-      'JAVA', 'SPRING', 'HIBERNATE', 'GRADLE', 'MAVEN',
-      'SQL', 'NOSQL',
-      'GITHUB', 'GITLAB',
-      'DOCKER', 'KUBERNETES',
-      'CLOUD'
-    ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+  public static pick(codes: string[]): Skill[] {
+    return CONST_SKILLS.filter(skill => codes.includes(skill.code!));
+  }
+
+  public static getLevel(skill: Skill): SkillLevel {
+    const rating = skill.rating ?? 0;
+    if (rating >= 4.5) {
+      return 'strong';
+    }
+    return rating >= 3.5 ? 'good' : 'basic';
   }
 
   public static getEngineerSkills(): Skill[] {
@@ -29,7 +30,7 @@ export class SkillHelper {
       'DOCKER',
       'KAFKA', 'LINUX', 'ETL'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getMasterSkills(): Skill[] {
@@ -39,7 +40,7 @@ export class SkillHelper {
       'GITHUB',
       'DOCKER', 'KUBERNETES', 'LINUX', 'SCRUM'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getEnteSkills(): Skill[] {
@@ -52,7 +53,7 @@ export class SkillHelper {
       'IONIC', 'CAPACITOR',
       'KAFKA', 'LINUX'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getAssecoSkills(): Skill[] {
@@ -63,7 +64,7 @@ export class SkillHelper {
       'GITLAB', 'JENKINS', 'TEAMCITY',
       'DOCKER', 'KUBERNETES', 'SCRUM', 'JIRA'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getAreaMonitoringAppSkills(): Skill[] {
@@ -74,7 +75,7 @@ export class SkillHelper {
       'GITHUB', 'KAFKA', 'MICROSERVICES',
       'DOCKER',
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getPersonalAgentAiSkills(): Skill[] {
@@ -84,7 +85,7 @@ export class SkillHelper {
       'GITHUB',
       'DOCKER',
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getJetsonBasecallingSkills(): Skill[] {
@@ -94,126 +95,49 @@ export class SkillHelper {
       'GITHUB',
       'DOCKER', 'KUBERNETES'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getBlockchainAnalysis(): Skill[] {
     const skillCodes = [
       'JAVA', 'NOSQL', 'NEO4J', 'ETL'
     ];
-    return CONST_SKILLS.filter(skill => skillCodes.includes(skill.code!));
+    return this.pick(skillCodes);
   }
 
   public static getSkillsGroupByCategories(): GroupSkill[] {
-    const skillsGroups = [];
-    skillsGroups.push({
-      techCategory: TechCategory.FRONTEND,
-      label: 'skill.frontend',
-      skills: SkillHelper.getFrontendSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.BACKEND,
-      label: 'skill.backend',
-      skills: SkillHelper.getBackendSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.DATABASE,
-      label: 'skill.database',
-      skills: SkillHelper.getDatabaseSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.BUILD_MANAGEMENT,
-      label: 'skill.buildManagement',
-      skills: SkillHelper.getBuildManagementSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.VERSION_CONTROL,
-      label: 'skill.versionControl',
-      skills: SkillHelper.getVersionControlSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.CICD,
-      label: 'skill.cicd',
-      skills: SkillHelper.getCiCdSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.CONTAINERS,
-      label: 'skill.containers',
-      skills: SkillHelper.getContainersSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.CLOUD,
-      label: 'skill.cloud',
-      skills: SkillHelper.getCloudSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.MOBILE,
-      label: 'skill.mobile',
-      skills: SkillHelper.getMobileSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.BIGDATA,
-      label: 'skill.bigdata',
-      skills: SkillHelper.getBigDataSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.ARCHITECTURE,
-      label: 'skill.architecture',
-      skills: SkillHelper.getArchitectureSkills()
-    });
-    skillsGroups.push({
-      techCategory: TechCategory.AGILE,
-      label: 'skill.agile',
-      skills: SkillHelper.getAgileSkills()
-    });
-    return skillsGroups;
+    const { FRONTEND, MOBILE, BACKEND, STREAM, DATABASE, CONTAINERS, CLOUD, BUILD_MANAGEMENT, VERSION_CONTROL, CICD, ARCHITECTURE, BIGDATA, AGILE } = TechCategory;
+    return [
+      this.group('skill.backend', [BACKEND, STREAM]),
+      this.group('skill.frontendMobile', [FRONTEND, MOBILE]),
+      this.group('skill.database', [DATABASE]),
+      this.group('skill.containersCloud', [CONTAINERS, CLOUD]),
+      this.group('skill.toolsCicd', [BUILD_MANAGEMENT, VERSION_CONTROL, CICD]),
+      this.group('skill.architectureProcess', [ARCHITECTURE, BIGDATA, AGILE])
+    ];
   }
 
-  public static getFrontendSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.FRONTEND);
+  /** Zbiera z profilu wszystkie miejsca, w których pojawia się dana technologia. */
+  public static getUsages(code: string, profile: Profile): SkillUsage[] {
+    const uses = (item: { skills?: Skill[] }) => item.skills?.some(skill => skill.code === code);
+    return [
+      ...profile.professionalExperiences!.filter(uses)
+        .map(item => ({ kind: 'work' as const, label: item.place!, anchor: item.id! })),
+      ...profile.projects!.filter(uses)
+        .map(item => ({ kind: 'project' as const, label: item.name!, anchor: `project-${item.id}` })),
+      ...profile.publications!.filter(uses)
+        .map(item => ({ kind: 'publication' as const, label: item.title!, anchor: `publication-${item.id}` })),
+      ...profile.education!.filter(uses)
+        .map(item => ({ kind: 'study' as const, label: item.title!, anchor: item.id! })),
+      ...profile.courses!.filter(uses)
+        .map(item => ({ kind: 'course' as const, label: item.courseName!, anchor: `certificate-${item.id}` }))
+    ];
   }
 
-  public static getBackendSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.BACKEND || skill.techCategory === TechCategory.STREAM);
-  }
-
-  public static getDatabaseSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.DATABASE);
-  }
-
-  public static getBuildManagementSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.BUILD_MANAGEMENT);
-  }
-
-  public static getCiCdSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.CICD);
-  }
-
-  public static getVersionControlSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.VERSION_CONTROL);
-  }
-
-  public static getContainersSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.CONTAINERS);
-  }
-
-  public static getCloudSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.CLOUD);
-  }
-
-  public static getMobileSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.MOBILE);
-  }
-
-  public static getBigDataSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.BIGDATA);
-  }
-
-  public static getArchitectureSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.ARCHITECTURE);
-  }
-
-  public static getAgileSkills(): Skill[] {
-    return CONST_SKILLS.filter(skill => skill.techCategory === TechCategory.AGILE);
+  private static group(label: string, categories: TechCategory[]): GroupSkill {
+    const skills = CONST_SKILLS
+      .filter(skill => categories.includes(skill.techCategory as TechCategory))
+      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    return { label, skills };
   }
 }

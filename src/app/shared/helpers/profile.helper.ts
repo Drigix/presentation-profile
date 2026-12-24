@@ -1,12 +1,13 @@
-import {Profile} from '../../models/profile.model';
-import {ProfileLink} from '../../models/profile-link.model';
-import {Education} from '../../models/education.model';
-import {ProfessionalExperience} from '../../models/professional-experience.model';
-import {SkillHelper} from './skill.helper';
-import {Course} from '../../models/course.model';
-import {Project} from '../../models/project.model';
-import {Language} from '../../models/language.model';
-import {MY_LANGUAGE_LIST} from '../../models/language.const';
+import { Profile } from '../../models/profile.model';
+import { ProfileLink } from '../../models/profile-link.model';
+import { Education } from '../../models/education.model';
+import { ProfessionalExperience } from '../../models/professional-experience.model';
+import { SkillHelper } from './skill.helper';
+import { Course } from '../../models/course.model';
+import { Project } from '../../models/project.model';
+import { Publication } from '../../models/publication.model';
+import { Language } from '../../models/language.model';
+import { MY_LANGUAGE_LIST } from '../../models/language.const';
 
 export class ProfileHelper {
 
@@ -17,27 +18,21 @@ export class ProfileHelper {
     profile.email = 'michrarr@gmail.com';
     profile.phone = '791672387';
     profile.livingPlace = 'Gliwice';
-    profile.img = '../../../assets/images/profile_img.png';
+    profile.img = 'assets/images/profile2.jpg';
     profile.description = this.buildProfileDescription();
-    profile.birthDate = new Date(2001, 6, 2);
     profile.profileLinks = this.buildProfileLinks();
     profile.education = this.buildProfileEducation();
     profile.professionalExperiences = this.buildProfileProfessionalExperiences();
     profile.courses = this.buildProfileCourses();
     profile.skillGroupByCategory = SkillHelper.getSkillsGroupByCategories();
     profile.projects = this.buildProfileProjects();
+    profile.publications = this.buildProfilePublications();
     profile.languages = this.buildProfileLanguages();
-    profile.mainSkills = SkillHelper.getMainSkills();
     return profile;
   }
 
   public static buildProfileDescription(): string[] {
-    return [
-      'profile.description1',
-      'profile.description3',
-      'profile.description2',
-      'profile.description4',
-    ]
+    return ['profile.description1', 'profile.description2', 'profile.description3']
   }
 
   public static buildProfileLinks(): ProfileLink[] {
@@ -45,12 +40,12 @@ export class ProfileHelper {
       {
         type: 'linkedin',
         url: 'https://www.linkedin.com/in/michał-ławinski-64663123b/',
-        icon: 'pi pi-linkedin',
+        icon: 'pi-linkedin',
       },
       {
         type: 'github',
         url: 'https://github.com/Drigix',
-        icon: 'pi pi-github',
+        icon: 'pi-github',
       }
     ];
   }
@@ -60,35 +55,36 @@ export class ProfileHelper {
       {
         place: 'education.sileasianUniversityOfTechnology',
         placeUrl: 'https://www.polsl.pl/rau/',
-        placeImg: '../../../assets/images/Logo_PolSl.svg.png',
+        placeImg: 'assets/images/logo-polsl.webp',
         faculty: 'education.automaticElectronicsAndComputerScience',
         field: 'education.computerScience',
         specialization: 'education.dataAndSystemsEngineering',
+        id: 'education-master',
         title: 'education.master',
+        shortTitle: 'education.masterShort',
+        honours: true,
         titleProject: 'education.masterProject',
         titleProjectUrl: 'https://github.com/Drigix/jetson-basecalling',
-        titleProjectDescription: 'education.masterProjectDescription',
         startDate: new Date(2024, 2, 1),
         endDate: new Date(2025, 8, 1),
         avgGrades: 4.83,
-        description: 'education.masterDescription',
         skills: SkillHelper.getMasterSkills()
       },
       {
         place: 'education.sileasianUniversityOfTechnology',
         placeUrl: 'https://www.polsl.pl/rau/',
-        placeImg: '../../../assets/images/Logo_PolSl.svg.png',
+        placeImg: 'assets/images/logo-polsl.webp',
         faculty: 'education.automaticElectronicsAndComputerScience',
         field: 'education.computerScience',
         specialization: 'education.databasesAndSystemsEngineering',
+        id: 'education-engineer',
         title: 'education.engineer',
+        shortTitle: 'education.engineerShort',
         titleProject: 'education.engineerProject',
         titleProjectUrl: 'https://github.com/Drigix/area-monitoring-app',
-        titleProjectDescription: 'education.engineerProjectDescription',
         startDate: new Date(2020, 8, 1),
         endDate: new Date(2024, 1, 1),
         avgGrades: 4.2,
-        description: 'education.engineerDescription',
         skills: SkillHelper.getEngineerSkills()
       }
     ];
@@ -97,27 +93,33 @@ export class ProfileHelper {
   public static buildProfileProfessionalExperiences(): ProfessionalExperience[] {
     return [
       {
+        id: 'experience-asseco',
         place: 'Asseco Poland',
+        shortPlace: 'Asseco Poland',
         placeUrl: 'https://pl.asseco.com/',
-        placeImg: '../../../assets/images/asseco_poland.png',
+        placeImg: 'assets/images/logo-asseco.webp',
         placeLocation: 'Przewozowa 32, 44-100 Gliwice',
         startDate: new Date(2024, 6, 1),
         endDate: undefined,
         teamRole: 'professionalExperience.fullstackDeveloper',
         field: 'professionalExperience.assecoField',
         description: 'professionalExperience.assecoDescription',
+        highlights: ['professionalExperience.assecoHighlight1', 'professionalExperience.assecoHighlight2', 'professionalExperience.assecoHighlight3'],
         skills: SkillHelper.getAssecoSkills()
       },
       {
+        id: 'experience-ente',
         place: 'ENTE Sp. z o.o.',
+        shortPlace: 'ENTE',
         placeUrl: 'https://ente.com.pl/',
-        placeImg: '../../../assets/images/ente-removebg-preview.png',
+        placeImg: 'assets/images/logo-ente.webp',
         placeLocation: 'Antonio Gaudiego 7, 44-100 Gliwice',
         startDate: new Date(2022, 5, 1),
         endDate: new Date(2024, 5, 30),
         teamRole: 'professionalExperience.fullstackDeveloper',
         field: 'professionalExperience.enteField',
         description: 'professionalExperience.enteDescription',
+        highlights: ['professionalExperience.enteHighlight1', 'professionalExperience.enteHighlight2', 'professionalExperience.enteHighlight3', 'professionalExperience.enteHighlight4'],
         skills: SkillHelper.getEnteSkills()
       }
     ];
@@ -126,110 +128,121 @@ export class ProfileHelper {
   public static buildProfileCourses(): Course[] {
     return [
       {
-        company: 'ORACLE',
-        companyUrl: 'https://mylearn.oracle.com/ou/home',
-        companyImg: 'https://www.svgrepo.com/show/448245/oracle.svg',
+        id: 'udemy-aws-solutions-architect',
+        company: 'Udemy',
+        courseName: 'Ultimate AWS Certified Solutions Architect Associate 2026',
+        courseImg: 'udemy-aws-solutions-architect',
+        date: new Date(2026, 6, 11),
+        description: 'course.udemyAwsSolutionsArchitect',
+        skills: SkillHelper.pick(['AWS', 'CLOUD'])
+      },
+      {
+        id: 'oracle-ai-foundations',
+        company: 'Oracle',
         courseName: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
-        courseImg: '../../../assets/images/ORACLE_AI_FOUNDATIONS_ASSOCIATE.png',
-        date: new Date(2025, 11, 1),
-        description: 'course.oracleAiFoundationsAssociate'
+        courseImg: 'oracle-ai-foundations',
+        date: new Date(2025, 10, 16),
+        description: 'course.oracleAiFoundationsAssociate',
+        skills: SkillHelper.pick(['OCI', 'CLOUD'])
       },
       {
-        company: 'ORACLE',
-        companyUrl: 'https://mylearn.oracle.com/ou/home',
-        companyImg: 'https://www.svgrepo.com/show/448245/oracle.svg',
+        id: 'oracle-application-integration',
+        company: 'Oracle',
         courseName: 'Oracle Cloud Infrastructure 2025 Certified Application Integration Professional',
-        courseImg: '../../../assets/images/ORACLE_APPLICATION_INTEGRATION_PROFESSIONAL.png',
-        date: new Date(2025, 9, 1),
-        description: 'course.oracleApplicationIntegrationProfessional'
+        courseImg: 'oracle-application-integration',
+        date: new Date(2025, 9, 26),
+        description: 'course.oracleApplicationIntegrationProfessional',
+        skills: SkillHelper.pick(['OCI', 'CLOUD'])
       },
       {
-        company: 'ORACLE',
-        companyUrl: 'https://mylearn.oracle.com/ou/home',
-        companyImg: 'https://www.svgrepo.com/show/448245/oracle.svg',
+        id: 'oracle-data-platform',
+        company: 'Oracle',
         courseName: 'Oracle Data Platform 2025 Certified Foundations Associate',
-        courseImg: '../../../assets/images/ORACLE_DATA_FOUNDATIONS_ASSOCIATE.png',
-        date: new Date(2025, 7, 1),
-        description: 'course.oracleDataPlatformFoundationsAssociate'
+        courseImg: 'oracle-data-platform',
+        date: new Date(2025, 7, 17),
+        description: 'course.oracleDataPlatformFoundationsAssociate',
+        skills: SkillHelper.pick(['OCI', 'CLOUD', 'ORACLE'])
       },
       {
-        company: 'ORACLE',
-        companyUrl: 'https://mylearn.oracle.com/ou/home',
-        companyImg: 'https://www.svgrepo.com/show/448245/oracle.svg',
+        id: 'oracle-cloud-infrastructure',
+        company: 'Oracle',
         courseName: 'Oracle Cloud Infrastructure 2025 Certified Foundations Associate',
-        courseImg: '../../../assets/images/ORACLE_INFRA_FOUNDATIONS_ASSOCIATE.png',
-        date: new Date(2025, 6, 1),
-        description: 'course.oracleCloudInfrastructure'
+        courseImg: 'oracle-cloud-infrastructure',
+        date: new Date(2025, 6, 27),
+        description: 'course.oracleCloudInfrastructure',
+        skills: SkillHelper.pick(['OCI', 'CLOUD'])
       },
       {
+        id: 'aws-cloud-foundations',
         company: 'AWS',
-        companyUrl: 'https://aws.amazon.com/?nc2=h_home&refid=0286ac9e-9310-49a6-a802-62e1334c411a',
-        companyImg: '../../../assets/images/aws-logo.png',
-        courseName: 'AWS Academy Graduate - AWS Academy Cloud Foundations',
-        courseImg: '../../../assets/images/AWS_CLOUD_FOUNDATIONS.png',
-        date: new Date(2025, 4, 1),
-        description: 'course.awsCloudFoundations'
+        courseName: 'AWS Academy Graduate: Cloud Foundations',
+        courseImg: 'aws-cloud-foundations',
+        date: new Date(2025, 4, 25),
+        description: 'course.awsCloudFoundations',
+        skills: SkillHelper.pick(['AWS', 'CLOUD'])
       },
       {
+        id: 'datacamp-aws-cloud',
         company: 'DataCamp',
-        companyUrl: 'https://www.datacamp.com/?utm_cid=805200711&utm_aid=155612384048&utm_campaign=220808_1-ps-brd~brd~branded-pure_2-b2c_3-emea_4-rtw_5-na_6-na_7-le_8-pdsh-go_9-b-e_10-na_11-na&utm_loc=1011536-&utm_mtd=e-c&utm_kw=datacamp&utm_source=google&utm_medium=paid_search&utm_content=ps-other~emea-en~brd~pure~pure&gad_source=1&gad_campaignid=805200711&gbraid=0AAAAADQ9WsG1J1YIsCYPLg-PSmZhJSwrE&gclid=CjwKCAiAvaLLBhBFEiwAYCNTf6wJo7nS4syEAR8kjKing--1hRL4ZbhRZBvLpxLFZBFhqRAuu0NvGRoCuksQAvD_BwE',
-        companyImg: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVrhf924c-fjNUvGjrPBAjC4DTh89nrGYUag&s',
         courseName: 'AWS Cloud Technology and Services',
-        courseImg: '../../../assets/images/ORACLE_AI_FOUNDATIONS_ASSOCIATE.png',
         date: new Date(2024, 3, 1),
-        description: 'course.datacampAwsCloudTechnologyAndService'
+        description: 'course.datacampAwsCloudTechnologyAndService',
+        skills: SkillHelper.pick(['AWS', 'CLOUD'])
       },
       {
-        company: 'Altair',
-        companyUrl: 'https://altair.com/',
-        companyImg: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ydUuB0e6yVWOKc5bntlMCIhcGT5orLH5AA&s',
-        courseName: 'Data Engineering Master Certication',
-        courseImg: '../../../assets/images/ALTAIR_DATA_ENGINEERING_MASTER_CERTIFICATION.png',
-        date: new Date(2024, 2, 1)
-      },
-      {
-        company: 'Altair',
-        companyUrl: 'https://altair.com/',
-        companyImg: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ydUuB0e6yVWOKc5bntlMCIhcGT5orLH5AA&s',
-        courseName: 'Data Engineering Professional Certication',
-        courseImg: '../../../assets/images/ALTAIR_DATA_ENGINEERING_PROFESSIONAL_CERTIFICATION.png',
-        date: new Date(2024, 2, 1)
-      },
-      {
-        company: 'Altair',
-        companyUrl: 'https://altair.com/',
-        companyImg: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9ydUuB0e6yVWOKc5bntlMCIhcGT5orLH5AA&s',
-        courseName: 'Machine Learning Professional Certication',
-        courseImg: '../../../assets/images/ALTAIR_ML_PROFESSIONAL_CERTIFICATION.png',
-        date: new Date(2024, 2, 1)
-      },
-      {
+        id: 'datacamp-sql-associate',
         company: 'DataCamp',
-        companyUrl: 'https://www.datacamp.com/?utm_cid=805200711&utm_aid=155612384048&utm_campaign=220808_1-ps-brd~brd~branded-pure_2-b2c_3-emea_4-rtw_5-na_6-na_7-le_8-pdsh-go_9-b-e_10-na_11-na&utm_loc=1011536-&utm_mtd=e-c&utm_kw=datacamp&utm_source=google&utm_medium=paid_search&utm_content=ps-other~emea-en~brd~pure~pure&gad_source=1&gad_campaignid=805200711&gbraid=0AAAAADQ9WsG1J1YIsCYPLg-PSmZhJSwrE&gclid=CjwKCAiAvaLLBhBFEiwAYCNTf6wJo7nS4syEAR8kjKing--1hRL4ZbhRZBvLpxLFZBFhqRAuu0NvGRoCuksQAvD_BwE',
-        companyImg: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVrhf924c-fjNUvGjrPBAjC4DTh89nrGYUag&s',
-        courseName: 'Associate SQL',
-        courseImg: '../../../assets/images/DATA_CAMP_SQL_ASSOCIATE.png',
-        date: new Date(2024, 3, 1),
-        description: 'course.datacampAssociateSql'
+        courseName: 'SQL Associate',
+        courseImg: 'datacamp-sql-associate',
+        date: new Date(2024, 2, 31),
+        description: 'course.datacampAssociateSql',
+        skills: SkillHelper.pick(['SQL'])
       },
+      {
+        id: 'altair-data-engineering-master',
+        company: 'Altair RapidMiner',
+        courseName: 'Data Engineering Master Certification',
+        courseImg: 'altair-data-engineering-master',
+        date: new Date(2024, 2, 1),
+        description: 'course.altairDataEngineeringMaster',
+        skills: SkillHelper.pick(['ETL'])
+      },
+      {
+        id: 'altair-data-engineering-professional',
+        company: 'Altair RapidMiner',
+        courseName: 'Data Engineering Professional Certification',
+        courseImg: 'altair-data-engineering-professional',
+        date: new Date(2024, 2, 1),
+        description: 'course.altairDataEngineeringProfessional',
+        skills: SkillHelper.pick(['ETL'])
+      },
+      {
+        id: 'altair-machine-learning-professional',
+        company: 'Altair RapidMiner',
+        courseName: 'Machine Learning Professional Certification',
+        courseImg: 'altair-machine-learning-professional',
+        date: new Date(2024, 2, 1),
+        description: 'course.altairMachineLearningProfessional',
+        skills: SkillHelper.pick([])
+      }
     ];
   }
 
   public static buildProfileProjects(): Project[] {
     return [
       {
-        id: 'personal-agent-ai',
-        name: 'projects.personalAgentAi',
-        description: 'projects.personalAgentAiDescription',
-        githubUrl: 'https://github.com/Drigix/personal-agent-ai',
-        skills: SkillHelper.getPersonalAgentAiSkills()
-      },
-      {
         id: 'jetson-basecalling',
         name: 'projects.jetsonBasecalling',
         description: 'projects.jetsonBasecallingDescription',
         githubUrl: 'https://github.com/Drigix/jetson-basecalling',
         skills: SkillHelper.getJetsonBasecallingSkills()
+      },
+      {
+        id: 'personal-agent-ai',
+        name: 'projects.personalAgentAi',
+        description: 'projects.personalAgentAiDescription',
+        githubUrl: 'https://github.com/Drigix/personal-agent-ai',
+        skills: SkillHelper.getPersonalAgentAiSkills()
       },
       {
         id: 'k3s-on-jetson-nano-with-gpu',
@@ -251,6 +264,28 @@ export class ProfileHelper {
         description: 'projects.blockchainAnalysisDescription',
         githubUrl: 'https://github.com/Drigix/BlockchainAnalysis',
         skills: SkillHelper.getBlockchainAnalysis()
+      }
+    ];
+  }
+
+  public static buildProfilePublications(): Publication[] {
+    return [
+      {
+        id: 'nanopore-basecalling',
+        title: 'Performance–Energy Evaluation of Distributed Nanopore Basecalling for Mobile Edge Health Systems',
+        authors: 'Michał Ławinski, Dariusz Mrozek',
+        venue: 'ACM MobiDx ’26',
+        pages: '3–8',
+        date: new Date(2026, 9, 26),
+        description: 'publications.nanoporeDescription',
+        findings: [
+          {name: 'SACall', description: 'publications.nanoporeSacall'},
+          {name: 'RODAN', description: 'publications.nanoporeRodan'},
+          {name: 'Chiron', description: 'publications.nanoporeChiron'}
+        ],
+        url: 'https://doi.org/10.1145/3842657.3842783',
+        postUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7522924995652579328/',
+        skills: SkillHelper.pick(['KUBERNETES'])
       }
     ];
   }
