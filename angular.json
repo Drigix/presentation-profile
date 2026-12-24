@@ -31,9 +31,7 @@
               }
             ],
             "styles": [
-              "src/styles.scss",
-              "src/assets/scss/global.scss",
-              "node_modules/animate.css/animate.min.css"
+              "src/styles.scss"
             ]
           },
           "configurations": {
@@ -42,11 +40,11 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "5MB"
+                  "maximumError": "1MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                  "maximumWarning": "6kB",
                   "maximumError": "8kB"
                 }
               ],
@@ -92,13 +90,14 @@
               }
             ],
             "styles": [
-              "src/styles.scss",
-              "src/assets/scss/global.scss",
-              "node_modules/animate.css/animate.min.css"
+              "src/styles.scss"
             ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
