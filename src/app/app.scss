@@ -1,24 +1,16 @@
-.main {
-  overflow: auto;
-  height: 90vh;
-  padding: 3rem 6rem;
-  overflow-x: hidden;
-}
+navbar, main-view, contact-section { display: block; }
 
-@media (max-width: 768px) {
-  .main {
-    padding: 2rem 4rem;
-  }
-}
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--amber);
+  color: #3b2800;
+  font-weight: 600;
+  transform: translateY(-200%);
 
-
-@media (max-width: 480px) {
-  .main {
-    padding: 1rem 2rem;
-  }
-}
-
-.menu-width {
-  width: 80px;
-  min-width: 80px;
+  &:focus { transform: none; }
 }
