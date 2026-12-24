@@ -1,40 +1,40 @@
-import {Component, Input, OnInit, signal} from '@angular/core';
-import {COMMON_IMPORTS, CUSTOM_COMPONENTS, PRIMENG_OVERLAY_COMPONENTS} from '../shared/primeng-module-import';
+import {Component, Input} from '@angular/core';
 import {Profile} from '../models/profile.model';
-import {MenuItem} from '../models/menu-item.model';
+import {Skill, SkillLevel, SkillUsage} from '../models/skill.model';
+import {COMMON_IMPORTS, CUSTOM_COMPONENTS} from '../shared/component-imports';
+import {SkillHelper} from '../shared/helpers/skill.helper';
 
 @Component({
   selector: 'main-view',
   templateUrl: 'main.component.html',
   standalone: true,
   styleUrls: ['./main.component.scss'],
-  imports: [COMMON_IMPORTS, CUSTOM_COMPONENTS, PRIMENG_OVERLAY_COMPONENTS]
+  imports: [COMMON_IMPORTS, CUSTOM_COMPONENTS]
 })
-export class MainComponent{
+export class MainComponent {
 
-  @Input() profile?: Profile;
+  readonly levels: SkillLevel[] = ['strong', 'good', 'basic'];
+
+  selectedSkill?: Skill;
+  skillUsages: SkillUsage[] = [];
 
   @Input()
-  set selectedMenuItem(selectedMenuItem: MenuItem) {
-    this.animateMenuItemClass = 'animate__animated animate__fadeOutBottomRight';
-    setTimeout(() => {
-      this.animateMenuItemClass = 'animate__animated animate__lightSpeedInLeft';
-      this._selectedMenuItem = selectedMenuItem;
-    }, 400);
+  set profile(profile: Profile | undefined) {
+    this._profile = profile;
+    const firstSkill = profile?.skillGroupByCategory?.[0].skills?.[0];
+    if (firstSkill) {
+      this.onSkillSelect(firstSkill);
+    }
   }
 
-  get selectedMenuItem(): MenuItem | undefined {
-    return this._selectedMenuItem;
+  get profile(): Profile | undefined {
+    return this._profile;
   }
 
-  set animateMenuItemClass(animateMenuItemClass: string) {
-    this._animateMenuItemClass = animateMenuItemClass;
-  }
+  private _profile?: Profile;
 
-  get animateMenuItemClass(): string | undefined {
-    return this._animateMenuItemClass;
+  onSkillSelect(skill: Skill): void {
+    this.selectedSkill = skill;
+    this.skillUsages = SkillHelper.getUsages(skill.code!, this._profile!);
   }
-
-  private _selectedMenuItem?: MenuItem;
-  private _animateMenuItemClass?: string;
 }

@@ -1,44 +1,25 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {Profile} from '../../models/profile.model';
-import {COMMON_IMPORTS, PRIMENG_OVERLAY_COMPONENTS} from '../../shared/primeng-module-import';
-import {UrlUtils} from '../../shared/utils/url.utils';
-import {MenuItem} from '../../models/menu-item.model';
+import {COMMON_IMPORTS} from '../../shared/component-imports';
+import {CareerTimelineComponent} from '../../shared/components/career-timeline/career-timeline.component';
+import {PreferencesService} from '../../shared/services/preferences.service';
 import {DateUtils} from '../../shared/utils/date.utils';
 
 @Component({
   selector: 'navbar',
   templateUrl: 'navbar.component.html',
   standalone: true,
-  imports: [COMMON_IMPORTS, PRIMENG_OVERLAY_COMPONENTS],
+  imports: [COMMON_IMPORTS, CareerTimelineComponent],
   styleUrls: ['./navbar.component.scss'],
 })
 export class NavbarComponent {
 
-  readonly DateUtils = DateUtils;
-
   @Input() profile?: Profile;
-  @Input() styleClass?: string = 'top-navbar';
 
-  @Input() set selectedMenuItem(menuItem: MenuItem | undefined) {
-    this._selectedMenuItem = menuItem;
-    if (!menuItem) {
-      this.styleClass = 'middle-navbar';
-    } else if (menuItem.key === 'profile') {
-      this.styleClass = 'middle-navbar';
-    } else {
-      this.styleClass = 'top-navbar';
-    }
+  readonly lang = inject(PreferencesService).language;
+
+  get yearsOfExperience(): number {
+    const starts = this.profile!.professionalExperiences!.map(item => item.startDate!.getTime());
+    return DateUtils.fullYearsSince(new Date(Math.min(...starts)));
   }
-
-  get selectedMenuItem(): MenuItem | undefined {
-    return this._selectedMenuItem;
-  }
-
-  private _selectedMenuItem?: MenuItem;
-
-  openPage(url: string): void {
-    UrlUtils.openPage(url)
-  }
-
-  protected readonly Date = Date;
 }

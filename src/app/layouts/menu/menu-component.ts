@@ -1,69 +1,63 @@
-import {Component, OnInit, signal} from '@angular/core';
-import {
-  COMMON_IMPORTS,
-  LANGUAGE_COMPONENTS,
-  PRIMENG_OVERLAY_COMPONENTS
-} from '../../shared/primeng-module-import';
-import {MenuItem} from '../../models/menu-item.model';
+import { afterNextRender, Component, DestroyRef, DOCUMENT, inject, Input, signal } from '@angular/core';
+import { MenuItem } from '../../models/menu-item.model';
+import { Profile } from '../../models/profile.model';
+import { COMMON_IMPORTS, LANGUAGE_COMPONENTS } from '../../shared/component-imports';
+import { PreferencesService } from '../../shared/services/preferences.service';
 
 @Component({
   selector: 'menu-view',
   templateUrl: 'menu-component.html',
   styleUrls: ['./menu-component.scss'],
   standalone: true,
-  imports: [COMMON_IMPORTS, PRIMENG_OVERLAY_COMPONENTS, LANGUAGE_COMPONENTS]
+  imports: [COMMON_IMPORTS, LANGUAGE_COMPONENTS],
+  host: { '(document:keydown.escape)': 'menuOpen.set(false)' }
 })
-export class MenuComponent  implements OnInit {
+export class MenuComponent {
 
-  menuItems = signal<MenuItem[]>([]);
-  selectedMenuItem = signal<MenuItem | null>(null);
+  @Input() profile?: Profile;
 
-  ngOnInit(): void {
-    this.menuItems.set(this.loadMenuOptions());
-    this.selectedMenuItem.set(this.menuItems()[0]);
-  }
+  readonly preferences = inject(PreferencesService);
+  readonly menuItems = this.loadMenuOptions();
+  readonly selectedMenuItem = signal<string | undefined>(undefined);
+  readonly menuOpen = signal(false);
 
-  onMenuItemSelect(menuItem: any): void {
-    this.selectedMenuItem.set(menuItem);
-  }
+  constructor() {
+    const document = inject(DOCUMENT);
+    const destroyRef = inject(DestroyRef);
 
-  private loadMenuOptions(): any[] {
-    return [
-      {
-        key: 'profile',
-        label: 'menu.profile',
-        icon: 'pi pi-user'
-      },
-      {
-        key: 'aboutme',
-        label: 'menu.aboutMe',
-        icon: 'pi pi-home'
-      },
-      {
-        key: 'education',
-        label: 'menu.education',
-        icon: 'pi pi-graduation-cap'
-      },
-      {
-        key: 'experience',
-        label: 'menu.professionalExperience',
-        icon: 'pi pi-briefcase',
-      },
-      {
-        key: 'course',
-        label: 'menu.courses',
-        icon: 'pi pi-lightbulb',
-      },
-      {
-        key: 'skills',
-        label: 'menu.skills',
-        icon: 'pi pi-sparkles'
-      },
-      {
-        key: 'projects',
-        label: 'menu.projects',
-        icon: 'pi pi-hammer',
+    afterNextRender(() => {
+      const visible = new Set<string>();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        }
+        this.selectedMenuItem.set(this.menuItems.find(item => visible.has(item.key!))?.key);
+      }, { rootMargin: '-30% 0px -69% 0px' });
+
+      for (const item of this.menuItems) {
+        const section = document.getElementById(item.key!);
+        if (section) {
+          observer.observe(section);
+        }
       }
-    ]
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  private loadMenuOptions(): MenuItem[] {
+    return [
+      { key: 'experience', label: 'menu.experience' },
+      { key: 'skills', label: 'menu.skills' },
+      { key: 'projects', label: 'menu.projects' },
+      { key: 'publications', label: 'menu.publications' },
+      { key: 'education', label: 'menu.education' },
+      { key: 'certificates', label: 'menu.certificates' },
+      { key: 'about', label: 'menu.about' },
+      { key: 'contact', label: 'menu.contact' }
+    ];
   }
 }

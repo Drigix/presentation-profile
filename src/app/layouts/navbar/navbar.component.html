@@ -1,46 +1,31 @@
-<div class="main-profile-navbar" [ngClass]="styleClass">
-  <div class="top-section">
-    <div class="welcome-section">
-      <span class="grey-text">{{ 'home.welcome' | translate }}</span>
-      <span class="welcome-names">{{profile?.firstName?.toUpperCase() + ' ' + profile?.lastName?.toUpperCase()}}</span>
-      <span class="work-title-name">{{'home.workTitle' | translate}}</span>
-      <div class="link-section" [ngClass]="{'link-section-right': selectedMenuItem?.key !== 'profile'}">
-        @for(link of profile?.profileLinks; track link.type) {
-          <i [ngClass]="link.icon + ' mx-1'" (click)="openPage(link.url!)" [pTooltip]="link.url"></i>
-        }
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <div class="text">
+        <h1>{{ profile?.firstName }} {{ profile?.lastName }}</h1>
+        <p class="role"><strong>{{ 'home.role' | translate }}</strong> {{ 'home.stack' | translate }}</p>
+        <p class="lead">{{ 'home.lead' | translate }}</p>
+
+        <ul class="facts">
+          <li><i class="pi pi-briefcase" aria-hidden="true"></i>{{ yearsOfExperience | plural: 'home.years' : lang() }}</li>
+          <li><i class="pi pi-graduation-cap" aria-hidden="true"></i>{{ 'home.degree' | translate }}</li>
+          <li><i class="pi pi-map-marker" aria-hidden="true"></i>{{ profile?.livingPlace }}</li>
+          <li><i class="pi pi-comments" aria-hidden="true"></i>{{ 'home.english' | translate }}</li>
+        </ul>
+
+        <div class="actions">
+          <a class="primary" [href]="'mailto:' + profile?.email"><i class="pi pi-envelope" aria-hidden="true"></i>{{ 'home.write' | translate }}</a>
+          @for (link of profile?.profileLinks; track link.type) {
+            <a [href]="link.url" target="_blank" rel="noopener">
+              <i class="pi {{ link.icon }}" aria-hidden="true"></i>{{ link.type === 'github' ? 'GitHub' : 'LinkedIn' }}
+              <span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span>
+            </a>
+          }
+        </div>
       </div>
+      <img class="photo" [src]="profile?.img" [alt]="'a11y.photo' | translate" width="634" height="845" fetchpriority="high">
     </div>
-    <img alt="profile_img" [src]="profile?.img">
+
+    <career-timeline [profile]="profile!" />
   </div>
-<!--  <div class="link-section" [ngClass]="{'link-section-right': selectedMenuItem?.key !== 'profile'}">-->
-<!--    @for(link of profile?.profileLinks; track link.type) {-->
-<!--      <i [ngClass]="link.icon" (click)="openPage(link.url!)" [pTooltip]="link.url"></i>-->
-<!--    }-->
-<!--  </div>-->
-  @if(selectedMenuItem?.key === 'profile') {
-    <div class="bottom-section mt-5">
-      <div class="contact-section">
-        <div class="profile-field">
-          <i class="pi pi-user"></i>
-          <span>{{profile?.firstName + ' ' + profile?.lastName}}</span>
-        </div>
-        <div class="profile-field">
-          <i class="pi pi-calendar"></i>
-          <span>{{profile?.birthDate | date: 'mediumDate'}} ({{DateUtils.calculatePersonAge(profile?.birthDate!)}})</span>
-        </div>
-        <div class="profile-field">
-          <i class="pi pi-map-marker"></i>
-          <span>{{profile?.livingPlace}}</span>
-        </div>
-        <div class="profile-field">
-          <i class="pi pi-envelope"></i>
-          <span>{{profile?.email}}</span>
-        </div>
-        <div class="profile-field">
-          <i class="pi pi-phone"></i>
-          <span>+48 {{profile?.phone}}</span>
-        </div>
-      </div>
-    </div>
-  }
-</div>
+</section>

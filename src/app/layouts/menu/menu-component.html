@@ -1,13 +1,23 @@
-<div class="menu-section grid">
-  <div class="menu-item">
-    <language-select></language-select>
-  </div>
-  @for(menuItem of menuItems(); track menuItem.key) {
-    <div class="menu-item"
-         [pTooltip]="menuItem.label | translate"
-         [ngClass]="{'selected-menu-item': menuItem.key === selectedMenuItem()!.key}"
-         (click)="onMenuItemSelect(menuItem)">
-      <i [ngClass]="menuItem.icon"></i>
+<header>
+  <div class="wrap bar">
+    <a class="name" scrollTo="main" (click)="menuOpen.set(false)">{{ profile?.firstName }} {{ profile?.lastName }}</a>
+
+    <nav id="site-nav" [class.open]="menuOpen()" [attr.aria-label]="'a11y.nav' | translate">
+      @for (menuItem of menuItems; track menuItem.key) {
+        <a [scrollTo]="menuItem.key!" [attr.aria-current]="selectedMenuItem() === menuItem.key ? 'true' : null" (click)="menuOpen.set(false)">{{ menuItem.label! | translate }}</a>
+      }
+    </nav>
+
+    <div class="tools">
+      <language-select></language-select>
+      <button type="button" class="icon" (click)="preferences.toggleTheme()"
+              [attr.aria-label]="(preferences.theme() === 'dark' ? 'a11y.lightTheme' : 'a11y.darkTheme') | translate">
+        <i class="pi" [class]="preferences.theme() === 'dark' ? 'pi-sun' : 'pi-moon'" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="icon menu" aria-controls="site-nav" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"
+              [attr.aria-label]="(menuOpen() ? 'a11y.closeMenu' : 'a11y.openMenu') | translate">
+        <i class="pi" [class]="menuOpen() ? 'pi-times' : 'pi-bars'" aria-hidden="true"></i>
+      </button>
     </div>
-  }
-</div>
+  </div>
+</header>

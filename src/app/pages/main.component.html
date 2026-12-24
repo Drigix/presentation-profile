@@ -1,105 +1,93 @@
-<div class="mt-12">
-    @switch (selectedMenuItem!.key) {
-      @case('aboutme') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #aboutme>
-          <div class="section-header my-3">
-            {{'menu.aboutMe' | translate }}
-          </div>
-          <div class="flex flex-column gap-3">
-            @for (description of profile?.description; track description) {
-              <span class="profile-description">
-                {{ description | translate }}
-              </span>
-            }
-          </div>
-          <div class="grid">
-            <div class="col-12 xl:col-6 lg:col-6 md:col-6 sm:col-12">
-              <div class="section-header my-5">
-                {{'profile.mainSkills' | translate }}
-              </div>
-              <div class="grid gap-2 justify-content-center">
-                @for (mainSkill of profile?.mainSkills; track mainSkill.code) {
-                  <skill-presentation-card class="col-6 xl:col-2 md:col-3 sm:col-6" [mainSkill]="mainSkill" [type]="'main'"></skill-presentation-card>
-                }
-              </div>
-            </div>
-            <div class="col-12 xl:col-6 lg:col-6 md:col-6 sm:col-12">
-              <div class="section-header my-5">
-                {{'profile.languages' | translate }}
-              </div>
-              <div class="grid gap-4 justify-content-center">
-                @for (language of profile?.languages; track language.code) {
-                  <language-presentation-card-component class="col-12 xl:col-3 md:col-3 sm:col-12" [language]="language"></language-presentation-card-component>
-                }
-              </div>
-            </div>
-          </div>
-        </div>
-      }
-      @case('education') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #education>
-          <div class="section-header my-3">
-            {{'menu.education' | translate }}
-          </div>
-          <div class="education-details grid">
-            @for(education of profile?.education; track education.specialization) {
-              <presentation-card class="col-12 my-3 anim-item" [viewType]="'education'" [education]="education"></presentation-card>
-            }
-          </div>
-        </div>
-      }
-      @case('experience') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #experience>
-          <div class="section-header my-3">
-            {{'menu.professionalExperience' | translate }}
-          </div>
-          <div class="education-details grid">
-            @for(professionalExperience of profile?.professionalExperiences; track professionalExperience.place) {
-              <presentation-card class="col-12 my-3" [viewType]="'professionalExperience'" [professionalExperience]="professionalExperience"></presentation-card>
-            }
-          </div>
-        </div>
-      }
+<section class="section wrap" id="experience" tabindex="-1">
+  <h2>{{ 'menu.experience' | translate }}</h2>
+  @for (professionalExperience of profile?.professionalExperiences; track professionalExperience.id) {
+    <presentation-card [viewType]="'professionalExperience'" [professionalExperience]="professionalExperience"></presentation-card>
+  }
+</section>
 
-      @case('course') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #skills>
-          <div class="section-header my-3">
-            {{'menu.courses' | translate }}
-          </div>
-          <div class="education-details grid">
-            @for(course of profile?.courses; track course.courseName) {
-              <presentation-card class="col-12 my-3" [viewType]="'course'" [course]="course"></presentation-card>
-            }
-          </div>
-        </div>
-      }
+<section class="section section-soft" id="skills" tabindex="-1">
+  <div class="wrap">
+    <h2>{{ 'menu.skills' | translate }}</h2>
+    <p class="section-intro">{{ 'skill.intro' | translate }}</p>
+    <div class="with-aside skills">
+      <div>
+        <ul class="legend">
+          @for (item of levels; track item) {
+            <li><span class="swatch {{ item }}"></span>{{ 'skill.level.' + item | translate }}</li>
+          }
+        </ul>
+        @for (skillGroup of profile?.skillGroupByCategory; track skillGroup.label) {
+          <skill-presentation-card [title]="skillGroup.label" [skills]="skillGroup.skills" [selectedSkill]="selectedSkill" (skillSelect)="onSkillSelect($event)"></skill-presentation-card>
+        }
+      </div>
+      <skill-presentation-card [type]="'main'" [mainSkill]="selectedSkill" [usages]="skillUsages"></skill-presentation-card>
+    </div>
+  </div>
+</section>
 
-      @case('skills') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #skills>
-          <div class="section-header my-3">
-            {{'menu.skills' | translate }}
-          </div>
-          <div class="education-details grid">
-            @for(skillGroupByCategory of profile?.skillGroupByCategory; track skillGroupByCategory.techCategory) {
-              <skill-presentation-card class="xl:col-4 lg:col-4 md:col-6 sm:col-12" [title]="skillGroupByCategory.label" [skills]="skillGroupByCategory.skills">
-              </skill-presentation-card>
-            }
-          </div>
-        </div>
-      }
-
-      @case('projects') {
-        <div class="my-5" [ngClass]="animateMenuItemClass" #projects>
-          <div class="section-header my-3">
-            {{'menu.projects' | translate }}
-          </div>
-          <div class="education-details grid">
-            @for(project of profile?.projects; track project.id) {
-              <presentation-card class="col-12 my-3" [viewType]="'project'" [project]="project">
-              </presentation-card>
-            }
-          </div>
-        </div>
-      }
+<section class="section wrap" id="projects" tabindex="-1">
+  <h2>{{ 'menu.projects' | translate }}</h2>
+  <p class="section-intro">{{ 'projects.intro' | translate }}</p>
+  <div class="projects">
+    @for (project of profile?.projects; track project.id) {
+      <presentation-card [viewType]="'project'" [project]="project" [featured]="$first" [order]="$first ? 0 : ($index - 1) % 2"></presentation-card>
     }
-</div>
+  </div>
+</section>
+
+<section class="section section-soft" id="publications" tabindex="-1">
+  <div class="wrap">
+    <h2>{{ 'menu.publications' | translate }}</h2>
+    @for (publication of profile?.publications; track publication.id) {
+      <presentation-card [viewType]="'publication'" [publication]="publication"></presentation-card>
+    }
+  </div>
+</section>
+
+<section class="section section-study" id="education" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <h2>{{ 'menu.education' | translate }}</h2>
+      <a class="logo-tile" [href]="profile?.education![0].placeUrl" target="_blank" rel="noopener">
+        <img [src]="profile?.education![0].placeImg" [alt]="profile?.education![0].place! | translate">
+        <span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span>
+      </a>
+      <p>
+        <strong>{{ profile?.education![0].place! | translate }}</strong>
+        {{ 'education.faculty' | translate }} {{ profile?.education![0].faculty! | translate }}
+      </p>
+    </div>
+
+    <div class="degrees">
+      @for (education of profile?.education; track education.id) {
+        <presentation-card [viewType]="'education'" [education]="education" [order]="$index"></presentation-card>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="certificates" tabindex="-1">
+  <h2>{{ 'menu.certificates' | translate }}</h2>
+  <div class="certificates">
+    @for (course of profile?.courses; track course.id) {
+      <presentation-card [viewType]="'course'" [course]="course" [order]="$index % 4"></presentation-card>
+    }
+  </div>
+</section>
+
+<section class="section section-soft" id="about" tabindex="-1">
+  <div class="wrap with-aside">
+    <div class="about" reveal>
+      <h2>{{ 'menu.about' | translate }}</h2>
+      @for (description of profile?.description; track description) {
+        <p>{{ description | translate }}</p>
+      }
+    </div>
+    <div class="languages" reveal [style.--i]="1">
+      <h3>{{ 'profile.languages' | translate }}</h3>
+      @for (language of profile?.languages; track language.code) {
+        <language-presentation-card-component [language]="language"></language-presentation-card-component>
+      }
+    </div>
+  </div>
+</section>
