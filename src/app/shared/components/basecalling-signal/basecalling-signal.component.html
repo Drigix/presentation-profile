@@ -1,0 +1,8 @@
+<figcaption>{{ 'projects.signal' | translate }}</figcaption>
+<svg viewBox="0 0 640 126" preserveAspectRatio="none"><path [attr.d]="signal" pathLength="1" /></svg>
+<div class="bases">
+  @for (base of bases; track $index) {
+    <span class="{{ base }}" [style.--n]="$index">{{ base }}</span>
+  }
+</div>
+<figcaption>{{ 'projects.bases' | translate }}</figcaption>
