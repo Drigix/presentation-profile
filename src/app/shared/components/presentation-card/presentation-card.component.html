@@ -1,119 +1,120 @@
 @switch (viewType) {
-  @case('education') {
-    <p-card [header]="education?.title | translate">
-      <div class="presentation-card-body">
-        <div class="presentation-card-img" (click)="openPage(education?.placeUrl!)">
-          <img alt="education-place-img" [src]="education?.placeImg">
-        </div>
-        <div class="presentation-card-field" [tooltipPosition]="'left'" [pTooltip]="'education.university' | translate ">
-          <i class="pi pi-graduation-cap mr-2"></i>
-          <div class="flex align-items-baseline flex-wrap">
-            <span>{{education?.place | translate}}</span>
-            <span class="span-brackets ml-1">({{'education.faculty' | translate }} {{education?.faculty | translate}})</span>
+  @case ('education') {
+    <article class="education" [id]="education?.id" tabindex="-1" reveal [style.--i]="order">
+      <h3>{{ education?.title! | translate }}</h3>
+      <p class="period">{{ education?.startDate! | monthYear: lang() }} – {{ education?.endDate! | monthYear: lang() }}</p>
+      <dl>
+        <div><dt>{{ 'education.field' | translate }}</dt><dd>{{ education?.field! | translate }}</dd></div>
+        <div><dt>{{ 'education.specialization' | translate }}</dt><dd>{{ education?.specialization! | translate }}</dd></div>
+        <div><dt>{{ 'education.rating' | translate }}</dt><dd>{{ education?.avgGrades | number: '1.2-2' : lang() }}@if (education?.honours) {<span class="honours"><i class="pi pi-star-fill" aria-hidden="true"></i>{{ 'education.honours' | translate }}</span>}</dd></div>
+        <div><dt>{{ 'education.thesis' | translate }}</dt><dd><a [href]="education?.titleProjectUrl" target="_blank" rel="noopener">{{ education?.titleProject! | translate }}</a></dd></div>
+      </dl>
+    </article>
+  }
+
+  @case ('professionalExperience') {
+    <article class="experience" [id]="professionalExperience?.id" tabindex="-1" reveal>
+      <div class="when">
+        <a class="logo-tile" [href]="professionalExperience?.placeUrl" target="_blank" rel="noopener">
+          <img [src]="professionalExperience?.placeImg" [alt]="professionalExperience?.place">
+          <span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span>
+        </a>
+        <p class="period">{{ professionalExperience?.startDate! | monthYear: lang() }} – {{ professionalExperience?.endDate ? (professionalExperience?.endDate! | monthYear: lang()) : ('professionalExperience.currentWorking' | translate) }}</p>
+        <p class="soft">{{ professionalExperience?.startDate! | duration: professionalExperience?.endDate : lang() }}</p>
+      </div>
+
+      <div class="what">
+        <h3>{{ professionalExperience?.teamRole! | translate }}</h3>
+        <p class="place">{{ professionalExperience?.place }}</p>
+        <ul class="meta">
+          <li><i class="pi pi-building" aria-hidden="true"></i>{{ professionalExperience?.field! | translate }}</li>
+          <li><i class="pi pi-map-marker" aria-hidden="true"></i>{{ professionalExperience?.placeLocation }}</li>
+        </ul>
+        <p class="description">{{ professionalExperience?.description! | translate }}</p>
+        <ul class="highlights">
+          @for (highlight of professionalExperience?.highlights; track highlight) {
+            <li>{{ highlight | translate }}</li>
+          }
+        </ul>
+        <ul class="stack">
+          @for (skill of professionalExperience?.skills; track skill.code) {
+            <li><skill-icon [skill]="skill" />{{ skill.label! | translate }}</li>
+          }
+        </ul>
+      </div>
+    </article>
+  }
+
+  @case ('course') {
+    <article class="course" [id]="'certificate-' + course?.id" tabindex="-1" reveal [style.--i]="order">
+      @if (course?.courseImg) {
+        <button type="button" (click)="open(dialog)" [attr.aria-label]="'course.show' | translate: {name: course?.courseName}">
+          <img [src]="'assets/images/certificates/' + course?.courseImg + '-thumb.webp'" alt="" loading="lazy" width="640" height="440">
+          <i class="pi pi-search-plus" aria-hidden="true"></i>
+        </button>
+      } @else {
+        <div class="no-image" aria-hidden="true">{{ course?.company }}</div>
+      }
+      <h3>{{ course?.courseName }}</h3>
+      <p>{{ course?.company }}, {{ course?.date! | monthYear: lang() }}</p>
+
+      <dialog #dialog (click)="closeOnBackdrop($event, dialog)" (close)="opened = false" [attr.aria-label]="course?.courseName">
+        @if (opened) {
+          <div class="sheet">
+            <button type="button" class="close" autofocus (click)="dialog.close()" [attr.aria-label]="'a11y.close' | translate"><i class="pi pi-times" aria-hidden="true"></i></button>
+            <img [src]="'assets/images/certificates/' + course?.courseImg + '.webp'" alt="">
+            <div class="caption">
+              <h3>{{ course?.courseName }}</h3>
+              <p>{{ course?.company }}, {{ course?.date! | monthYear: lang() }}</p>
+              <p>{{ course?.description! | translate }}</p>
+            </div>
           </div>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'education.field' | translate ">
-          <i class="pi pi-book mr-2"></i>
-          <span>{{education?.field | translate}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'education.specialization' | translate ">
-          <i class="pi pi-star mr-2"></i>
-          <span>{{education?.specialization | translate}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'education.period' | translate ">
-          <i class="pi pi-calendar mr-2"></i>
-          <span>{{education?.startDate | date: 'mediumDate'}} - {{education?.endDate | date: 'mediumDate'}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'education.rating' | translate ">
-          <i class="pi pi-percentage mr-2"></i>
-          <span>{{education?.avgGrades}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'education.techStack' | translate ">
-          <i class="pi pi-sparkles mr-2"></i>
-          <span class="card-skills">
-            @for (skill of education?.skills; track skill.code) {
-              <img alt="skill-img" [src]="skill?.img" [pTooltip]="skill.label | translate ">
-            }
-          </span>
-        </div>
-        <p class="grey-text m-1">{{education?.description | translate}}</p>
-      </div>
-    </p-card>
+        }
+      </dialog>
+    </article>
   }
 
-  @case('professionalExperience') {
-    <p-card [header]="professionalExperience?.teamRole | translate">
-      <div class="m-0 presentation-card-body">
-        <div class="presentation-card-company-img" (click)="openPage(professionalExperience?.placeUrl!)">
-          <img alt="experience-place-img" [src]="professionalExperience?.placeImg">
-        </div>
-        <div class="presentation-card-field" [tooltipPosition]="'left'" [pTooltip]="'professionalExperience.company' | translate ">
-          <i class="pi pi-map-marker mr-2"></i>
-          <div class="flex align-items-baseline flex-wrap">
-            <span>{{professionalExperience?.place | translate}}</span>
-            <span class="span-brackets ml-1">({{professionalExperience?.placeLocation | translate}})</span>
-          </div>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'professionalExperience.field' | translate ">
-          <i class="pi pi-book mr-2"></i>
-          <span>{{professionalExperience?.field | translate}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'professionalExperience.period' | translate ">
-          <i class="pi pi-calendar mr-2"></i>
-          <span>{{professionalExperience?.startDate | date: 'mediumDate'}} - {{(professionalExperience?.endDate ? (professionalExperience?.endDate | date: 'mediumDate') : 'professionalExperience.currentWorking' | translate)}}</span>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'professionalExperience.techStack' | translate ">
-          <i class="pi pi-sparkles mr-2"></i>
-          <span class="card-skills">
-            @for (skill of professionalExperience?.skills; track skill.code) {
-              <img alt="skill-img" [src]="skill?.img" [pTooltip]="skill.label | translate ">
-            }
-          </span>
-        </div>
-        <p class="grey-text m-1">{{professionalExperience?.description | translate}}</p>
+  @case ('project') {
+    <article class="project" [class.featured]="featured" [id]="'project-' + project?.id" tabindex="-1" reveal [style.--i]="order">
+      <div class="body">
+        <h3>{{ project?.name! | translate }}</h3>
+        <p>{{ project?.description! | translate }}</p>
+        <ul class="stack">
+          @for (skill of project?.skills; track skill.code) {
+            <li><skill-icon [skill]="skill" />{{ skill.label! | translate }}</li>
+          }
+        </ul>
+        <a class="code" [href]="project?.githubUrl" target="_blank" rel="noopener"><i class="pi pi-github" aria-hidden="true"></i>{{ 'projects.code' | translate }}<span class="visually-hidden">: {{ project?.name! | translate }}</span></a>
       </div>
-    </p-card>
+      @if (featured) {
+        <basecalling-signal reveal></basecalling-signal>
+      }
+    </article>
   }
 
-  @case('course') {
-    <p-card [header]="course?.courseName | translate">
-      <div class="m-0 presentation-card-body">
-        <div class="presentation-card-course-company-img" (click)="openPage(course?.companyUrl!)">
-          <img alt="course-place-img" [src]="course?.companyImg">
-        </div>
-        <div class="presentation-card-field" [tooltipPosition]="'left'" [pTooltip]="'course.company' | translate ">
-          <i class="pi pi-map-marker mr-2"></i>
-          <span>{{course?.company | translate}}</span>
-        </div>
-        <div class="presentation-card-field" [tooltipPosition]="'left'"  [pTooltip]="'course.date' | translate ">
-          <i class="pi pi-calendar mr-2"></i>
-          <span>{{course?.date | date: 'mediumDate'}}</span>
-        </div>
-        <p class="grey-text m-1">{{course?.description | translate}}</p>
-        <div class="presentation-card-field">
-          <p-image [src]="course?.courseImg" alt="course-img" width="200" [preview]="true" />
+  @case ('publication') {
+    <article class="publication" [id]="'publication-' + publication?.id" tabindex="-1" reveal>
+      <div>
+        <h3 lang="en">{{ publication?.title }}</h3>
+        <ul class="meta">
+          <li><i class="pi pi-users" aria-hidden="true"></i>{{ publication?.authors }}</li>
+          <li><i class="pi pi-book" aria-hidden="true"></i>{{ publication?.venue }}, {{ 'publications.pages' | translate }} {{ publication?.pages }}</li>
+          <li><i class="pi pi-calendar" aria-hidden="true"></i>{{ publication?.date! | monthYear: lang() }}</li>
+        </ul>
+        <p class="description">{{ publication?.description! | translate }}</p>
+        <div class="links">
+          <a class="code" [href]="publication?.url" target="_blank" rel="noopener"><i class="pi pi-external-link" aria-hidden="true"></i>{{ 'publications.read' | translate }}<span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span></a>
+          <a class="code" [href]="publication?.postUrl" target="_blank" rel="noopener"><i class="pi pi-linkedin" aria-hidden="true"></i>{{ 'publications.post' | translate }}<span class="visually-hidden">({{ 'a11y.newTab' | translate }})</span></a>
         </div>
       </div>
-    </p-card>
-  }
-
-  @case('project') {
-    <p-card [header]="project?.name | translate">
-      <div class="m-0 presentation-card-body">
-        <div class="presentation-card-field">
-          <i class="pi pi-github mr-2"></i>
-          <i class="pi pi-link cursor-pointer" (click)="openPage(project?.githubUrl!)"></i>
-        </div>
-        <div class="presentation-card-field" [pTooltip]="'professionalExperience.techStack' | translate ">
-          <i class="pi pi-sparkles mr-2"></i>
-          <span class="card-skills">
-            @for (skill of project?.skills; track skill.code) {
-              <img alt="skill-img" [src]="skill?.img" [pTooltip]="skill.label | translate ">
-            }
-          </span>
-        </div>
-        <p class="grey-text m-1">{{project?.description | translate}}</p>
+      <div class="findings">
+        <h4>{{ 'publications.findings' | translate }}</h4>
+        <dl>
+          @for (finding of publication?.findings; track finding.name) {
+            <div><dt>{{ finding.name }}</dt><dd>{{ finding.description | translate }}</dd></div>
+          }
+        </dl>
       </div>
-    </p-card>
+    </article>
   }
 }

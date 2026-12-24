@@ -1,26 +1,25 @@
-:host ::ng-deep .p-select-label {
-  height: 44px;
-  width: 44px;
-}
+.languages { display: flex; }
 
-:host ::ng-deep .p-select-dropdown {
-  display: none;
-}
+button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--band-soft);
+  font-size: 0.9375rem;
 
-.language-option {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
+  &:hover, &[aria-pressed='true'] { color: var(--band-ink); }
 
-  img {
-    width: 25px;
-    height: 25px;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    object-position: center;
-
-    border-radius: var(--normal-border-radius);
-    display: block;
+  &[aria-pressed='true'] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--mint);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
+}
+
+@media (max-width: 420px) {
+  button { min-width: 2.5rem; padding-inline: 0; }
 }

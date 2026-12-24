@@ -1,26 +1,37 @@
 @switch (type) {
   @case ('all') {
-    <div class="all-skills-card-container">
-      <p-card [header]="title! | translate">
+    <div class="group" reveal>
+      <h3>{{ title! | translate }}</h3>
+      <ul>
         @for (skill of skills; track skill.code) {
-          <div class="m-0 presentation-card-body" [pTooltip]="skill.label | translate">
-            <div class="skill-presentation-card-img">
-              <img alt="skill-img" [src]="skill?.img">
-            </div>
-            <div class="rating">
-              <p-rating [ngModelOptions]="{standalone: true}" [(ngModel)]="skill.rating" [readonly]="true"></p-rating>
-            </div>
-          </div>
+          <li>
+            <button type="button" class="chip {{ level(skill) }}" [attr.aria-pressed]="selectedSkill === skill" (click)="skillSelect.emit(skill)">
+              <skill-icon [skill]="skill" />{{ skill.label! | translate }}<span class="visually-hidden">, {{ 'skill.level.' + level(skill) | translate }}</span>
+            </button>
+          </li>
         }
-      </p-card>
+      </ul>
     </div>
   }
   @case ('main') {
-    <p-card>
-      <div class="m-0 main-skill-card-body">
-        <img alt="skill-img" [src]="mainSkill?.img">
-        <p class="grey-text m-1" [pTooltip]="mainSkill?.label | translate">{{mainSkill?.label | translate}}</p>
-      </div>
-    </p-card>
+    <aside class="usage" aria-live="polite">
+      @for (skill of [mainSkill!]; track skill.code) {
+        <div class="usage-body">
+          <p class="usage-name"><skill-icon [skill]="skill" />{{ skill.label! | translate }}</p>
+          <p class="usage-level">{{ 'skill.level.' + level(skill) | translate }}</p>
+          <p class="visually-hidden">{{ 'skill.usedIn' | translate }}:</p>
+          <ul>
+            @for (usage of usages; track usage.anchor) {
+              <li>
+                <a [scrollTo]="usage.anchor">
+                  <i class="pi {{ kindIcon[usage.kind] }} {{ usage.kind }}" aria-hidden="true"></i>
+                  <span>{{ usage.label | translate }}<small>{{ 'skill.kind.' + usage.kind | translate }}</small></span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </aside>
   }
 }
